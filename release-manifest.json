@@ -1,0 +1,784 @@
+{
+  "checkpoint": 64,
+  "source_sha256": "c7ec09f3a41c525f44d08ff1a2779e6a8ad1027676db6a307f2d04b413e67e9f",
+  "atlas_assets": [
+    {
+      "name": "cover.jpg",
+      "mime": "jpeg",
+      "sha256": "97b6255695c43b381e5e46089b799408f8ba734512e68d92a66c7c007609ab9a",
+      "bytes": 978767,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "name": "opening-scene.jpg",
+      "mime": "jpeg",
+      "sha256": "647befea5a151cca95be61f48fe890601eef7546e15ff2a43c1363a0c45408b0",
+      "bytes": 1383089,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-01.jpg",
+      "mime": "jpeg",
+      "sha256": "0057cf9d9b24805cb647e6e050fb8c5d6568fbb21ace80ed5ca0453234765d76",
+      "bytes": 1145977,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-02.jpg",
+      "mime": "jpeg",
+      "sha256": "257549d1c2bbb6108091d5e686e204389a8831e025c6fb99dcfde12f7f964b86",
+      "bytes": 1137523,
+      "dimensions": [
+        1260,
+        1248
+      ]
+    },
+    {
+      "name": "atlas-03.jpg",
+      "mime": "jpeg",
+      "sha256": "29e21b942a9d048fbbb09ff1e5e2901552c20a662f747864244e342277437c6b",
+      "bytes": 1124455,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-04.jpg",
+      "mime": "jpeg",
+      "sha256": "4e3d65ab11b54fccd4fc88fa56a2b8aa4be648416ca817835aba67aac38a3c83",
+      "bytes": 1131996,
+      "dimensions": [
+        1263,
+        1246
+      ]
+    },
+    {
+      "name": "atlas-05.jpg",
+      "mime": "jpeg",
+      "sha256": "f5e30be739a7abc6232f480d548bd587e8bedc91d8325e17bca44f94f9d7ad1b",
+      "bytes": 1077001,
+      "dimensions": [
+        1261,
+        1247
+      ]
+    },
+    {
+      "name": "atlas-06.jpg",
+      "mime": "jpeg",
+      "sha256": "4627ab6e1cec5ce99b4a8a72c06329dc00d6ef53d4c5833d3fed72bc29d63bea",
+      "bytes": 1167437,
+      "dimensions": [
+        1258,
+        1250
+      ]
+    },
+    {
+      "name": "atlas-07.jpg",
+      "mime": "jpeg",
+      "sha256": "fbd9af5141812985739147c870bca4537290bcc0451579e85adf196224dc588e",
+      "bytes": 1060776,
+      "dimensions": [
+        1259,
+        1249
+      ]
+    },
+    {
+      "name": "atlas-08.jpg",
+      "mime": "jpeg",
+      "sha256": "9b0d97f932aa98198b79895aa25f39c14b7db2e567feb140f04bd006313efb1e",
+      "bytes": 1149223,
+      "dimensions": [
+        1261,
+        1247
+      ]
+    },
+    {
+      "name": "atlas-09.jpg",
+      "mime": "jpeg",
+      "sha256": "290e7c255bbbd1c987a8f949b0366540d31e73c98703680e0e6fad22b1007c9c",
+      "bytes": 945561,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-10.jpg",
+      "mime": "jpeg",
+      "sha256": "4aaaf3306cde2e64f8b22aa179e7fb6e59fad6c5bf6d5836fbf414a3b633e102",
+      "bytes": 919434,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-11.jpg",
+      "mime": "jpeg",
+      "sha256": "b7c8a266850232d37fd8f4f55f1a767f6dfd6236c1953c5fd8ca96fbbb97b81a",
+      "bytes": 960340,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-12.jpg",
+      "mime": "jpeg",
+      "sha256": "679cd09835203711abff2ea278dcf83b3ff691516454db57591b0b0267733a8e",
+      "bytes": 1010270,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-13.jpg",
+      "mime": "jpeg",
+      "sha256": "a45d4ac57227da302ecdfd68c4aead6a08ff47f306891eeec020b6ec4304bad0",
+      "bytes": 1088017,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-14.jpg",
+      "mime": "jpeg",
+      "sha256": "1532f7fafe9bc0786fc88fa55c91f8f089a6ba4a03b2a768b76a2aa1895ad1da",
+      "bytes": 1099842,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-15.jpg",
+      "mime": "jpeg",
+      "sha256": "9c3544d434cb102aca1ad514aec99df6bd5fb04afd928043dc7517886118c921",
+      "bytes": 1086936,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-16.jpg",
+      "mime": "jpeg",
+      "sha256": "45d5c71ec9ace9337ab4528300e1a6432d05c2789fe9612802045a49aad561e9",
+      "bytes": 1079940,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-17.jpg",
+      "mime": "jpeg",
+      "sha256": "cf83b49b52ff54e58491106d00fb207657a1541ffe599098bdaa5f615f890fcd",
+      "bytes": 1055911,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-18.jpg",
+      "mime": "jpeg",
+      "sha256": "7bc5b9d7a81608470f335c55f476ece67644de350a63a98f78fdb8b6f4a625f4",
+      "bytes": 1138952,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-19.jpg",
+      "mime": "jpeg",
+      "sha256": "f198a42a47d1964a3d7690d9aad0f419b35269d694f061c73b9b78f5df6c424f",
+      "bytes": 700373,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-20.jpg",
+      "mime": "jpeg",
+      "sha256": "d29821ca4badf7ce352a71c5ec712c5260faa7225fbbfb3a0304beae3256d0f2",
+      "bytes": 692994,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-21.jpg",
+      "mime": "jpeg",
+      "sha256": "7bfa27ff86dd6533d1a7edea70e359965530fda415d1846dbf5f5d7c80f86380",
+      "bytes": 748951,
+      "dimensions": [
+        1250,
+        1258
+      ]
+    },
+    {
+      "name": "atlas-22.jpg",
+      "mime": "jpeg",
+      "sha256": "e5bc203d27c6253392e92142775d49921131568a88bcd2d0d2636cc7dfac8638",
+      "bytes": 756485,
+      "dimensions": [
+        1259,
+        1249
+      ]
+    },
+    {
+      "name": "atlas-23.jpg",
+      "mime": "jpeg",
+      "sha256": "b3bc12e88729fc61e6dfabdcd4512e5cab368f585297d042ea5f0beccef27bd4",
+      "bytes": 699392,
+      "dimensions": [
+        1249,
+        1259
+      ]
+    },
+    {
+      "name": "atlas-24.jpg",
+      "mime": "jpeg",
+      "sha256": "718654b78c7fdc5af95d5eb91ba0456188dc1834af68cc7a6b4d7bd2f264ffc6",
+      "bytes": 1104099,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-25.jpg",
+      "mime": "jpeg",
+      "sha256": "2f66391a44240fceb6fb1260aece15a1ed7d7b612921cf0284b21f9338e896c7",
+      "bytes": 1175432,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-26.jpg",
+      "mime": "jpeg",
+      "sha256": "b8df4cae9adc51a0d05cceb7c29505c4c10d137a1af0ef0af7c9dcc12b7142cd",
+      "bytes": 1164633,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-27.jpg",
+      "mime": "jpeg",
+      "sha256": "72a5636992777457bf73bf7e294eadd28d110ee910015c6a53232d786422a482",
+      "bytes": 697526,
+      "dimensions": [
+        1249,
+        1259
+      ]
+    },
+    {
+      "name": "atlas-28.jpg",
+      "mime": "jpeg",
+      "sha256": "63202261d2d8a0b0d28d01a71b489df5ed4170f50c9a1aa16d16e52512e6fde4",
+      "bytes": 736538,
+      "dimensions": [
+        1249,
+        1259
+      ]
+    },
+    {
+      "name": "atlas-29.jpg",
+      "mime": "jpeg",
+      "sha256": "bbf17ddd21cd04456a10fdf01322a284f0bd0904c7627353b85083463050efbc",
+      "bytes": 1087078,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-30.jpg",
+      "mime": "jpeg",
+      "sha256": "2843b1748b136d637eee8ae51fad3e2d033d48d2c812e54220b80b83b76727dc",
+      "bytes": 1006240,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-31.webp",
+      "mime": "webp",
+      "sha256": "242843adbafcde1a02210ed7e263d3ec5849060c3f70c4c2de36fb8d3f780914",
+      "bytes": 2887472,
+      "dimensions": [
+        1249,
+        1259
+      ]
+    },
+    {
+      "name": "atlas-32.jpg",
+      "mime": "jpeg",
+      "sha256": "837756a67eed51d4c923b02efe445e81770a339a24e87b326e5f03e8ba492645",
+      "bytes": 771227,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-33.jpg",
+      "mime": "jpeg",
+      "sha256": "fe47e183bcf189cec9dadb8f08d9963bc3f4053dd8301c22395d50ac536a3dee",
+      "bytes": 1189540,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-34.jpg",
+      "mime": "jpeg",
+      "sha256": "137bb1f392df047886f2fc6c97f0171d206451588863ba7d596c6853eb89c042",
+      "bytes": 1131303,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-35.jpg",
+      "mime": "jpeg",
+      "sha256": "99a26549085456d4da556d07643558a195b0c19a37d5932eeaa2fe6eba63ad2d",
+      "bytes": 1080355,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-36.jpg",
+      "mime": "jpeg",
+      "sha256": "926be77816a7b7b073432a3f9061443721631e267d4df68a5f8e6796a7a3c08f",
+      "bytes": 1155765,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-37.jpg",
+      "mime": "jpeg",
+      "sha256": "16695bc3c8615f110d5da807a1fb8d26d66956f7e2e44815c64079a3e212d799",
+      "bytes": 1038058,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-38.jpg",
+      "mime": "jpeg",
+      "sha256": "87187fcd093c712603e141894ae985881d0adcabcd1ef693939dbaeac971122f",
+      "bytes": 1092819,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-39.jpg",
+      "mime": "jpeg",
+      "sha256": "c35359f503ca109b64608db3033c2dac2765039eeea69f2caafeff22c948786a",
+      "bytes": 1077357,
+      "dimensions": [
+        1261,
+        1247
+      ]
+    },
+    {
+      "name": "atlas-40.jpg",
+      "mime": "jpeg",
+      "sha256": "994fc9cb851fe042479b6600df60b2eee93a761f6bc4f8bb0384007cdc420dea",
+      "bytes": 949225,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-41.jpg",
+      "mime": "jpeg",
+      "sha256": "faabb13b51a1863e745b0ec624a3cfc9d29c63e2b0218df204e2755702247258",
+      "bytes": 679390,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-42.jpg",
+      "mime": "jpeg",
+      "sha256": "75e0c735fe3304226e4eb0aeb123ce517483e47b2acf3e6abf864c1b2bec06cd",
+      "bytes": 625832,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-43.jpg",
+      "mime": "jpeg",
+      "sha256": "b61b6feebe4a650abcdea60549fa230dba3696f3d1716b976f8f060d18d6fcb8",
+      "bytes": 696986,
+      "dimensions": [
+        1258,
+        1250
+      ]
+    },
+    {
+      "name": "atlas-44.jpg",
+      "mime": "jpeg",
+      "sha256": "4f848f0a8b54724087af2e9c200dca5d4143018b6c6054dbb9a2b73b3986a554",
+      "bytes": 805094,
+      "dimensions": [
+        1260,
+        1248
+      ]
+    },
+    {
+      "name": "atlas-45.jpg",
+      "mime": "jpeg",
+      "sha256": "29af2a465eda5b5f5b3ca71ac295df0ef35569e5f975107eb321d4c22235cf45",
+      "bytes": 862667,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-46.jpg",
+      "mime": "jpeg",
+      "sha256": "8cc8226de51ecd25b81191d8af08a30311a1f0c4a28d467bd9256dedd6855149",
+      "bytes": 697796,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-47.jpg",
+      "mime": "jpeg",
+      "sha256": "155b70dad1781d5cae0bd0d5f1e6ca9342ab49cb498eaea26d82a925ee21c44e",
+      "bytes": 725500,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-48.jpg",
+      "mime": "jpeg",
+      "sha256": "cd566283e7687bf9192d92fbd3fdeaa96802c2ce066cae20cd11256ed6e5a1b5",
+      "bytes": 806757,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-49.jpg",
+      "mime": "jpeg",
+      "sha256": "2051d97608479f316e3003ae9a6355b17e6bb85a213fb4d5bc001581ab84b48e",
+      "bytes": 453846,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-50.jpg",
+      "mime": "jpeg",
+      "sha256": "42ea41c56859ca5d10e0b7ee647c61380e0f28a6aff1992b6c3dc0a1bfe29903",
+      "bytes": 595094,
+      "dimensions": [
+        1259,
+        1249
+      ]
+    },
+    {
+      "name": "atlas-51.jpg",
+      "mime": "jpeg",
+      "sha256": "ff38ff1d81e1a6de05aa7de2889946bda1e78bc85cdd2854d8e7a5b5b7170e5e",
+      "bytes": 572158,
+      "dimensions": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "name": "atlas-52.jpg",
+      "mime": "jpeg",
+      "sha256": "bcea72e5b44efff82c5aacac696f9a78453784a49f8e4c64ff38a156a49548a4",
+      "bytes": 608942,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "name": "atlas-53.jpg",
+      "mime": "jpeg",
+      "sha256": "c8b88dffc0bd1fb9945b73d276118c45a158edcc8c45690ecb82d45045319244",
+      "bytes": 633084,
+      "dimensions": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "name": "atlas-54.jpg",
+      "mime": "jpeg",
+      "sha256": "83f63ccc772496adc085fcebfc8650030e1a662d3f68a00c6b0d5c97feb91c59",
+      "bytes": 584160,
+      "dimensions": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "name": "atlas-55.jpg",
+      "mime": "jpeg",
+      "sha256": "7286f27ab56750144d31479620ced48d794e53a4748d47e3309faf6c14e71485",
+      "bytes": 612039,
+      "dimensions": [
+        1256,
+        1256
+      ]
+    },
+    {
+      "name": "atlas-56.jpg",
+      "mime": "jpeg",
+      "sha256": "ac8b9fd8eb778f52ca0a18a30552318b22f293787a6274431c03cf4f71be8195",
+      "bytes": 612097,
+      "dimensions": [
+        1256,
+        1256
+      ]
+    },
+    {
+      "name": "atlas-57.jpg",
+      "mime": "jpeg",
+      "sha256": "8468b2dcf902f6fe497c9448a9b9ad0d6fc6bad13caae27545132dfbf62214a5",
+      "bytes": 583456,
+      "dimensions": [
+        1256,
+        1256
+      ]
+    },
+    {
+      "name": "atlas-58.jpg",
+      "mime": "jpeg",
+      "sha256": "c325cb9089aa96f763ba781ea91684539c066d80a7a4d303c5654092a7594773",
+      "bytes": 684531,
+      "dimensions": [
+        1256,
+        1256
+      ]
+    },
+    {
+      "name": "atlas-59.jpg",
+      "mime": "jpeg",
+      "sha256": "713504acb8b2301e9c820e16c96b42ba7a23c9c3e1999882331b0ef229d3774f",
+      "bytes": 708937,
+      "dimensions": [
+        1256,
+        1256
+      ]
+    },
+    {
+      "name": "atlas-60.jpg",
+      "mime": "jpeg",
+      "sha256": "4e57ed52c52a76a4d14b2a90974138b77cdc249e2c1ed67f1b0b2cf41326abd4",
+      "bytes": 951112,
+      "dimensions": [
+        1256,
+        1256
+      ]
+    },
+    {
+      "name": "atlas-61.jpg",
+      "mime": "jpeg",
+      "sha256": "6280d0b30bd46a075d5e186a5853be47bf8057afe2c08e39156ef3cd194a5cc3",
+      "bytes": 869155,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-62.jpg",
+      "mime": "jpeg",
+      "sha256": "85c04fbcfb73e49df21a20f13dd6d40ba7ec147cbcbb4947e88e1d45d03681fd",
+      "bytes": 916521,
+      "dimensions": [
+        1261,
+        1247
+      ]
+    },
+    {
+      "name": "atlas-63.jpg",
+      "mime": "jpeg",
+      "sha256": "4fc5257fb58aada9c5fbc128a29fe3ea1b16d388dcd88f9e8b339812f87fc49f",
+      "bytes": 497638,
+      "dimensions": [
+        1250,
+        1250
+      ]
+    },
+    {
+      "name": "atlas-64.jpg",
+      "mime": "jpeg",
+      "sha256": "01e6622ccb582f9e0d47d697987f47077458ef404a77b7af03cb77513b29a791",
+      "bytes": 574318,
+      "dimensions": [
+        1252,
+        1252
+      ]
+    },
+    {
+      "name": "atlas-65.jpg",
+      "mime": "jpeg",
+      "sha256": "69cfeaa40475fb7154aec18af53356b97c57882bc6cc17ebc786ed20c27fcf88",
+      "bytes": 622655,
+      "dimensions": [
+        1252,
+        1252
+      ]
+    },
+    {
+      "name": "atlas-66.webp",
+      "mime": "webp",
+      "sha256": "c9af54f4ec2b56625b8deea59e8794e307d29549291d5e87c9e21c269aa2d51e",
+      "bytes": 932932,
+      "dimensions": [
+        1258,
+        1250
+      ]
+    },
+    {
+      "name": "atlas-67.webp",
+      "mime": "webp",
+      "sha256": "8f74118b3a71533752811121ea9feea65c182647136d8268d9b67d610bba6afd",
+      "bytes": 951576,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-68.webp",
+      "mime": "webp",
+      "sha256": "0a3a10c64df9800a8720968a305d8009d5000f199ebd0572d9000f9bca77d844",
+      "bytes": 921890,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-69.webp",
+      "mime": "webp",
+      "sha256": "bf9ec706de2869c1c3e26729ee4d02783afd6795aac8726d92a4382cb309eb11",
+      "bytes": 922338,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-70.webp",
+      "mime": "webp",
+      "sha256": "e0c646b120cc874810a5f2711a6d6deb3c36de8fa4b6684c19c19cf3a6b45c85",
+      "bytes": 876126,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "atlas-71.webp",
+      "mime": "webp",
+      "sha256": "06dbeee141e4bcd201894b5548703a383d6b34590f572ac26b821901b332c0e4",
+      "bytes": 900768,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "index_sha256": "11247b991050e8c16be8eca67a19379570cde517706524532c864bda815ba27d",
+  "scripts": [
+    {
+      "name": "reader-01.js",
+      "sha256": "4e5b4c6879b434fa8d92467c37f437f921af7634b922d523891c1e055ac79b44",
+      "bytes": 167519
+    },
+    {
+      "name": "reader-02.js",
+      "sha256": "617508f63e75277d7decd6fe8b838f238942a7094d9d2564ad5b51d102934113",
+      "bytes": 5823
+    },
+    {
+      "name": "reader-03.js",
+      "sha256": "363f58c062de231f4561cde00344ce80028ef64ea9cb03bbdbf65f8c4a87e391",
+      "bytes": 2726685
+    },
+    {
+      "name": "reader-04.js",
+      "sha256": "c76124bc6c6be925809469778508af1320d8c92093c22d6ad4c63815515c35ac",
+      "bytes": 995575
+    },
+    {
+      "name": "reader-05.js",
+      "sha256": "40d8ad6bca9bca6dcecef30b88a04e86f04f3299291880c0b22d609876529208",
+      "bytes": 986812
+    },
+    {
+      "name": "reader-06.js",
+      "sha256": "3dd94e14e3fc9339d6d1a1c9364ef51bf8b971800ec9f3af98071bebe95b7096",
+      "bytes": 1188240
+    },
+    {
+      "name": "reader-07.js",
+      "sha256": "b7ad5d41ca51c257477da740ffb56b6fc7e2fd6b1eef1bc31426b7d79538bd0b",
+      "bytes": 807722
+    },
+    {
+      "name": "reader-08.js",
+      "sha256": "61e839b9654d550af25c18c596d4a6968fe0a22aee2b34d79679fb0dec1b9df1",
+      "bytes": 785946
+    },
+    {
+      "name": "reader-09.js",
+      "sha256": "1f5b25aa01a0650414fecde4d3f2f537ee7964fffc1ed175578e87fe3d201be5",
+      "bytes": 10197
+    }
+  ]
+}
