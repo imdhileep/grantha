@@ -90,7 +90,7 @@ function gResume(){
 }
 function gHome(){
  const a=G(),count=volumes.flat(1).length,versesTotal=volumes.flat(2).length;
- $('main').innerHTML='<section class="g-hero"><div class="g-hero-content"><div class="g-hero-orn" aria-hidden="true">'+icon('flower')+'</div><h1>'+a[3]+'</h1><p>'+a[4]+'</p><button class="g-hero-search" onclick="gGo(\'search\')"><span aria-hidden="true">⌕</span> '+a[15]+'</button></div></section>'+gResume()+'<div class="g-section-title"><h2>'+a[6]+'</h2><p>'+count+' '+a[7]+' · '+versesTotal.toLocaleString('en-US')+' '+a[19]+'</p></div><div class="g-book-grid">'+[0,1,2].map(gCard).join('')+'</div><div class="g-section-title"><h2>'+attr(L[4])+' · '+a[11]+'</h2><button class="g-text-button" onclick="gGo(\'book-0\')">'+a[28]+' →</button></div><div class="g-kanda-grid">'+[1,2,3,4,5,6,7].map(i=>gKandaTile(i,false)).join('')+'</div>';
+ $('main').innerHTML='<section class="g-hero"><div class="g-hero-content"><div class="g-hero-orn" aria-hidden="true">'+icon('flower')+'</div><h1>'+a[3]+'</h1><p>'+a[4]+'</p><button class="g-hero-search" onclick="gQuickOpen()"><span aria-hidden="true">⌕</span> '+a[15]+'<kbd aria-hidden="true">'+(typeof navigator!=="undefined"&&navigator.platform?.includes("Mac")?"⌘ K":"Ctrl K")+'</kbd></button></div></section>'+gResume()+'<div class="g-section-title"><h2>'+a[6]+'</h2><p>'+count+' '+a[7]+' · '+versesTotal.toLocaleString('en-US')+' '+a[19]+'</p></div><div class="g-book-grid">'+[0,1,2].map(gCard).join('')+'</div><div class="g-section-title"><h2>'+attr(L[4])+' · '+a[11]+'</h2><button class="g-text-button" onclick="gGo(\'book-0\')">'+a[28]+' →</button></div><div class="g-kanda-grid">'+[1,2,3,4,5,6,7].map(i=>gKandaTile(i,false)).join('')+'</div>';
 }
 function gKandaTile(b,selected){
  const a=G(),avail=b<=volumes.length;
@@ -133,12 +133,69 @@ function gRender(){
  n=/^#[0-8]$/.test(location.hash)?+location.hash.slice(1):null;const verse=verseNo(),hash=location.hash.slice(1),bm=/^book-([0-2])(?:-([1-6]))?$/.exec(hash);
  mine=hash==='saved';L=books[lang][0];document.title='Grantha · '+(mine?a[2]:hash==='search'?a[1]:bm?L[4+Number(bm[1])]:a[0]);
  const active=mine?2:hash==='search'?1:0;
- $('header').innerHTML='<div class="bar g-bar"><button class="brand" onclick="gGo(\'library\')" aria-label="Grantha · '+attr(a[0])+'">'+icon('logo')+'Grantha</button><nav aria-label="'+attr(a[0])+'">'+[['library','book',0],['search','search',1],['saved','mark',2]].map(([r,k,i])=>'<button class="'+(active===i?'active':'')+'" '+(active===i?'aria-current="page"':'')+' onclick="gGo(\''+r+'\')">'+(k==='search'?'<span class="g-search-icon" aria-hidden="true">⌕</span>':icon(k))+a[i]+'</button>').join('')+'</nav><div class="bar-actions"><label class="lang">'+icon('globe')+L[0]+' ﹀<select aria-label="'+attr(a[30])+'" onchange="switchLanguage(this.value)">'+Object.keys(books).map(k=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+attr(books[k][0][0])+'</option>').join('')+'<option value="more">🌐 More languages ↗</option></select></label><button class="theme-switch" onclick="toggleTheme()" title="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-label="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-pressed="'+nightMode()+'">'+(nightMode()?'☀':'☾')+'</button></div></div>';
+ $('header').innerHTML='<div class="bar g-bar"><button class="brand" onclick="gGo(\'library\')" aria-label="Grantha · '+attr(a[0])+'">'+icon('logo')+'Grantha</button><nav aria-label="'+attr(a[0])+'"><span aria-hidden="true" class="g-nav-indicator" style="--active-tab:'+(gNavPrevious??active)+'"></span>'+[['library','book',0],['search','search',1],['saved','mark',2]].map(([r,k,i])=>'<button class="'+(active===i?'active':'')+'" '+(active===i?'aria-current="page"':'')+' onclick="gGo(\''+r+'\')">'+(k==='search'?'<span class="g-search-icon" aria-hidden="true">⌕</span>':icon(k))+a[i]+'</button>').join('')+'</nav><div class="bar-actions"><button class="g-quick-trigger" aria-label="'+attr(a[14])+'" title="'+attr(a[14])+' (Ctrl/⌘ K)" onclick="gQuickOpen()">⌕</button><label class="lang">'+icon('globe')+L[0]+' ﹀<select aria-label="'+attr(a[30])+'" onchange="switchLanguage(this.value)">'+Object.keys(books).map(k=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+attr(books[k][0][0])+'</option>').join('')+'<option value="more">🌐 More languages ↗</option></select></label><button class="theme-switch" onclick="toggleTheme()" title="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-label="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-pressed="'+nightMode()+'">'+(nightMode()?'☀':'☾')+'</button></div></div>';
+ const indicator=$('.g-nav-indicator');if(gNavPrevious!==null&&gNavPrevious!==active&&typeof requestAnimationFrame==='function'){requestAnimationFrame(()=>requestAnimationFrame(()=>indicator?.style?.setProperty('--active-tab',String(active))));}gNavPrevious=active;
  $('main').className=verse||n!=null?'reader-view g-reader-view':'g-library';
  if(verse){firstSarga(verse);gReaderEnhance();return}
  if(n!=null){reader();gReaderEnhance();return}
  if(hash==='search'){gSearchPage();return}if(mine){gMyReading();return}if(bm){gBookPage(+bm[1],+bm[2]);return}gHome()
 }
+
+/* Native command palette; interaction references:
+ * https://21st.dev/@sarmaasis/components/command-palette (MIT listing)
+ * https://dev.21st.dev/@ayushmxxn/components/tubelight-navbar (MIT listing)
+ * Independently implemented for the existing static reader. No React/Framer runtime. */
+let gNavPrevious=null;
+let gQuickIndex=0,gQuickRows=[],gQuickOrigin=null,gQuickTimer;
+const gQuickCloseLabels={te:'మూసివేయండి',en:'Close',hi:'बंद करें',ta:'மூடு',kn:'ಮುಚ್ಚಿ',ml:'അടയ്ക്കുക',bn:'বন্ধ করুন',mr:'बंद करा'};
+function gQuickMatches(value){
+ const a=G(),q=gNorm(value);
+ if(!q){
+  const recent=gLast(),rows=recent?[{kind:'verse',title:a[5],meta:gKanda(recent.b)+' · '+recent.id,to:recent.id}]:[];
+  return rows.concat(gSearchData('','book'),[{kind:'navigation',title:a[2],meta:'',to:'saved'}]);
+ }
+ return gSearchData(q,'all').slice(0,9);
+}
+function gQuickRender(){
+ const field=$('#gQuickInput'),list=$('#gQuickList');if(!field||!list)return;
+ gQuickRows=gQuickMatches(field.value);gQuickIndex=0;
+ list.innerHTML=gQuickRows.map((row,i)=>'<div role="option" id="gQuickRow'+i+'" aria-selected="'+(i===0)+'" class="g-quick-option" data-index="'+i+'" onpointermove="gQuickHighlight('+i+')" onclick="gQuickChoose('+i+')"><span class="g-result-icon" aria-hidden="true">'+icon(row.kind==='verse'?'flower':row.kind==='navigation'?'mark':'book')+'</span><span><strong>'+attr(row.title)+'</strong>'+(row.meta?'<small>'+attr(row.meta)+'</small>':'')+'</span><span aria-hidden="true">›</span></div>').join('')||'<p class="g-empty" role="status">'+G()[20]+'</p>';
+ if(gQuickRows.length)field.setAttribute('aria-activedescendant','gQuickRow0');else field.removeAttribute('aria-activedescendant');
+}
+function gQuickHighlight(i,scroll=false){
+ if(!gQuickRows.length)return;gQuickIndex=Math.min(gQuickRows.length-1,Math.max(0,i));const field=$('#gQuickInput');
+ document.querySelectorAll('#gQuickList [role=option]').forEach((el,j)=>el.setAttribute('aria-selected',String(j===gQuickIndex)));
+ field?.setAttribute('aria-activedescendant','gQuickRow'+gQuickIndex);
+ if(scroll)$('#gQuickRow'+gQuickIndex)?.scrollIntoView({block:'nearest'});
+}
+function gQuickChoose(i){
+ const row=gQuickRows[i];if(!row)return;gQuickClose(false);gGo(row.to);
+}
+function gQuickFull(){
+ const value=$('#gQuickInput')?.value||'';gSearchQuery=value;gSearchKind='all';gQuickClose(false);gGo('search');setTimeout(()=>$('#gSearchInput')?.focus(),40);
+}
+function gQuickKey(e){
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){
+  if(!gQuickRows.length)return;
+  if(e.key==='Home'||e.key==='End')return; // preserve normal input editing
+  e.preventDefault();gQuickHighlight(gQuickIndex+(e.key==='ArrowDown'?1:-1),true);
+ }else if(e.key==='Enter'){e.preventDefault();clearTimeout(gQuickTimer);const field=$('#gQuickInput');if(field&&field.value!==gQuickLastValue){gQuickRender();gQuickLastValue=field.value;}if(gQuickRows.length)gQuickChoose(gQuickIndex);else gQuickFull()}
+}
+let gQuickLastValue='';
+function gQuickInput(v){clearTimeout(gQuickTimer);gQuickTimer=setTimeout(()=>{gQuickRender();gQuickLastValue=v},110)}
+function gQuickClose(restore=true){
+ clearTimeout(gQuickTimer);const d=$('#gQuickDialog');if(d?.open)d.close();if(restore)gQuickOrigin?.focus?.();gQuickOrigin=null;
+}
+function gQuickOpen(){
+ if($('dialog')?.open)return;
+ const a=G(),close=gQuickCloseLabels[lang]||'Close';let d=$('#gQuickDialog');
+ if(!d){d=document.createElement('dialog');d.id='gQuickDialog';d.className='g-quick-dialog';d.setAttribute('aria-labelledby','gQuickTitle');document.body.appendChild(d);d.addEventListener('cancel',e=>{e.preventDefault();gQuickClose()});d.addEventListener('click',e=>{if(e.target===d)gQuickClose()})}
+ if(d.open)return;
+ gQuickOrigin=document.activeElement;
+ d.innerHTML='<div class="g-quick-head"><h2 id="gQuickTitle">'+a[14]+'</h2><button class="g-quick-close" aria-label="'+attr(close)+'" onclick="gQuickClose()">×</button></div><label class="g-searchbox g-quick-input"><span aria-hidden="true">⌕</span><input id="gQuickInput" type="search" role="combobox" aria-label="'+attr(a[15])+'" aria-autocomplete="list" aria-expanded="true" aria-controls="gQuickList" placeholder="'+attr(a[16])+'" autocomplete="off" oninput="gQuickInput(this.value)" onkeydown="gQuickKey(event)"></label><div id="gQuickList" class="g-quick-list" role="listbox" aria-label="'+attr(a[15])+'"></div><div class="g-quick-footer"><span aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> &nbsp; <kbd>↵</kbd> &nbsp; <kbd>Esc</kbd></span><button onclick="gQuickFull()">'+a[1]+' →</button></div>';
+ d.showModal();gQuickLastValue='';gQuickRender();$('#gQuickInput').focus();
+}
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();if($('#gQuickDialog')?.open)gQuickClose();else gQuickOpen()}});
 
 function render(){if(!books[lang])lang='te';gRender()}
 window.onhashchange=()=>{render();scrollTo(0,0)};render()

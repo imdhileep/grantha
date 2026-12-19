@@ -1446,4 +1446,68 @@ button:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){.g-book-card:hover{transform:none;transition:none}}
 .g-hero{flex-direction:row;align-items:center;justify-content:flex-start}
 
+/* Grantha v76 — original native implementation referencing 21st.dev Tubelight Navbar
+   and Command Palette patterns. No vendor component source is embedded. */
+.g-bar nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:0;padding:5px;border:1px solid #d8bd7a33;border-radius:18px;background:#fff9e509;box-shadow:inset 0 1px 0 #fff9e50b}
+.g-bar nav .g-nav-indicator{position:absolute;z-index:-1;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);transform:translateX(calc(var(--active-tab)*100%));background:linear-gradient(180deg,#e7c47d24,#e7c47d0c);border:1px solid #e7c47d52;border-radius:13px;pointer-events:none;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.g-nav-indicator::before{content:"";position:absolute;top:-6px;left:30%;width:40%;height:3px;border-radius:99px;background:#e6c783;box-shadow:0 4px 14px 4px #cba96045}
+.g-bar nav button{border:0;border-radius:13px;background:none!important;justify-content:center;min-height:41px;gap:8px;padding:9px 13px}
+.g-bar nav button:hover{background:#fff9e50e!important}
+.g-bar nav button.active{background:transparent!important;border:0;color:#fff3d4;font-weight:700}
+.g-quick-trigger{height:41px;min-width:41px;display:grid;place-items:center;border:1px solid #d8bd7a40;border-radius:12px;color:#fff3d6;font-size:27px;background:#fff9e509}
+.g-quick-trigger:hover{background:#fff9e51b;color:#fff3d6}
+.g-hero-search{border-radius:12px;min-height:55px;gap:11px;border-color:#d9b86c;padding:11px 17px}
+.g-hero-search kbd{margin-left:auto;font:600 12px/1.6 system-ui;color:#76623d;padding:2px 7px;border:1px solid #d7c6ab;border-radius:6px;background:#f2eadc;white-space:nowrap}
+.g-hero{border-radius:23px;min-height:355px}
+.g-hero h1{font-size:clamp(34px,4.1vw,55px);line-height:1.37}
+.g-book-card{border-radius:18px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.g-book-card:hover{box-shadow:0 15px 30px #30231120}
+.g-book-card .g-book-open{min-height:244px}
+.g-book-card .g-art::after{box-shadow:inset -8px 0 18px #0004}
+.g-book-info h3{font-weight:700}
+.g-resume{border-radius:15px}
+.g-quick-dialog{position:fixed;max-height:calc(100dvh - 46px);width:min(680px,calc(100vw - 30px));max-width:none;inset:0;margin:auto;padding:0;border:1px solid var(--border);border-radius:21px;overflow:hidden;background:var(--g-card);color:var(--ink);font-family:inherit;box-shadow:0 32px 110px #020d08aa}
+.g-quick-dialog[open]{display:flex;flex-direction:column;animation:gQuickAppear .18s ease-out}
+.g-quick-dialog::backdrop{background:#0b211bc5;backdrop-filter:blur(6px)}
+@keyframes gQuickAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.g-quick-head{padding:20px 21px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.g-quick-head h2{margin:0;font-family:var(--grantha-title);font-size:22px;line-height:1.45;color:var(--ink)}
+.g-quick-close{border:1px solid var(--border);color:var(--muted);background:var(--surface);border-radius:9px;min-width:40px;min-height:40px;font:24px/1 system-ui}
+.g-quick-input{margin:0 20px 14px;flex:none;border-radius:12px;min-height:54px}
+.g-quick-list{padding:0 12px 12px;overflow:auto;min-height:90px}
+.g-quick-group{margin:10px 10px 5px;color:var(--muted);font-size:12px;font-weight:600}
+.g-quick-option{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;border:1px solid transparent;border-radius:11px;padding:12px;min-height:60px;color:var(--ink);background:transparent;cursor:pointer}
+.g-quick-option[aria-selected=true],.g-quick-option:hover{background:var(--soft);border-color:var(--g-gold)}
+.g-quick-option span:last-child{color:var(--g-gold-dark);font-size:20px}
+.g-quick-option .g-result-icon{display:grid;place-items:center;width:34px;height:34px;background:var(--surface);border:1px solid var(--border);border-radius:9px;color:var(--accent)}
+.g-quick-option strong,.g-quick-option small{display:block;overflow-wrap:anywhere;line-height:1.5}
+.g-quick-option small{font-size:12px;color:var(--muted)}
+.g-quick-footer{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 20px;border-top:1px solid var(--border);color:var(--muted);font:12px/1.5 system-ui}
+.g-quick-footer button{font:inherit;font-weight:600;color:var(--accent);padding:8px 10px;border:1px solid var(--border);border-radius:7px}
+.g-quick-footer kbd{padding:2px 6px;border:1px solid var(--border);border-radius:4px;font-family:inherit}
+@media(max-width:1050px){.g-bar nav button{padding:8px 9px}.g-bar .bar-actions{gap:6px}}
+@media(max-width:850px){
+ .g-bar nav{position:fixed;inset:auto 0 max(0px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(480px,calc(100% - 20px));z-index:50;box-sizing:border-box;padding:6px;gap:0;border-radius:18px;background:linear-gradient(180deg,#193c31,#102e25);box-shadow:0 -3px 25px #102e2559;border:1px solid #b99a5980}
+ .g-bar nav .g-nav-indicator{inset:6px auto 6px 6px;width:calc((100% - 12px)/3)}
+ .g-bar nav button{flex-direction:column;padding:8px 4px;gap:4px;border-radius:11px;font-size:12px;min-height:62px;line-height:1.4;color:#e8d6ab}
+ .g-bar nav button svg{width:19px;height:19px}
+ .g-library,.g-reader-view{padding-bottom:124px}
+ .g-hero{min-height:260px}
+ .g-hero h1{font-size:clamp(31px,5vw,43px)}
+ .g-book-card .g-book-open{min-height:205px}
+}
+@media(max-width:500px){
+ .g-bar .brand{font-size:25px}.g-quick-trigger{min-width:35px;height:35px}
+ .g-bar .lang{min-width:0}
+ .g-hero{min-height:235px;border-radius:16px}.g-hero h1{font-size:30px}
+ .g-hero-search{min-height:46px}.g-hero-search kbd{display:none}
+ .g-book-card .g-book-open{min-height:177px}
+ .g-quick-head{padding:15px 15px 9px}
+ .g-quick-input{margin:0 14px 10px}
+ .g-quick-dialog{border-radius:16px;width:calc(100vw - 18px);max-height:calc(100dvh - 24px)}
+ .g-quick-footer{padding:10px 12px}
+ .g-quick-footer>span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.g-bar nav .g-nav-indicator,.g-book-card{transition:none}.g-quick-dialog[open]{animation:none}}
+
 </style><body><div id="sky"></div><header></header><main></main><dialog></dialog><script src="reader-01.js"></script><script src="reader-02.js"></script><script src="reader-03.js"></script><script src="reader-04.js"></script><script src="reader-05.js"></script><script src="reader-06.js"></script><script src="reader-07.js"></script><script src="reader-08.js"></script><script src="reader-09.js"></script></body></html>
