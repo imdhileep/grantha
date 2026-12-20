@@ -113,6 +113,7 @@ function gSetSearch(v){gSearchQuery=v;clearTimeout(gSearchTimer);gSearchTimer=se
 function gSearchFilter(k){gSearchKind=k;gSearchPage();const e=$('#gSearchInput');e?.focus?.()}
 function gSearchData(q,kind){
  const mb=mbSearchData(q,kind);if(mbRecord(q)&&(kind==='all'||kind==='verse'))return mb;
+ const pinned=gRecord(q);if(pinned&&(kind==='all'||kind==='verse'))return [{kind:'verse',to:pinned.id,title:chapterTitle(pinned.c,pinned.b),meta:gKanda(pinned.b)+' · '+pinned.id,body:pinned.r[lang]||pinned.r.en},...mb];
  const out=mb,a=G(),hit=x=>gNorm(x).includes(q),push=x=>{if(out.length<61)out.push(x)},want=k=>kind==='all'||kind===k;
  if(want('book'))for(let i=0;i<3;i++)if(!q||[L[4+i],books.te[0][4+i],books.en[0][4+i],books.hi[0][4+i],gBookNames[i],(gDesc[lang]||gDesc.en)[i]].some(hit))push({kind:'book',to:'book-'+i,title:L[4+i],meta:i===1?mbPublished():i===2?a[8]:a[35]});
  if(!q)return out;
