@@ -18,27 +18,39 @@ function mbRegister(m,rows){
  const p=Number(m.parva),c=Number(m.chapter),key=mbChapterKey(p,c);
  if(!Number.isInteger(p)||p<1||p>18||!Number.isInteger(c)||c<1||mbChapters.has(key)||!rows.length)throw Error('Invalid MB chapter '+key);
  if(c>1&&!mbChapters.has(mbChapterKey(p,c-1)))throw Error('Non-contiguous MB chapter '+key);
- let pos=-1;
+ let pos=-1,supp=0;const pending=[],seen=new Set();
+ const hasSupplement=p===1&&c===64;
  for(const r of rows){
-  const n=Number(r.printedPosition),route='mb.'+key+'.'+r.printedPosition;
-  if(!Number.isInteger(n)||n<=pos||mbByRoute.has(route)||(!r.sa&&r.kind!=='speaker')||!r.te||!r.en||!r.hi||!r.art||!Number.isInteger(r.art.tile)||r.art.tile<0||r.art.tile>15)throw Error('Invalid MB row '+route);
-  pos=n;const item={id:route,r,m,p,c,index:mbAllRows.length};
-  mbByRoute.set(route,item);mbAllRows.push(item);
+  const route='mb.'+key+'.'+r.printedPosition;
+  const isSupplement=r.supplementId==='64a';
+  if(isSupplement){
+   const expected='64a.'+(supp+1);
+   if(!hasSupplement||pos!==132||supp>=88||r.printedPosition!==expected||r.id!=='adi-1-64a-'+(supp+1)||r.originalContainer!=='adi-1-64-132')throw Error('Invalid supplement '+route);
+   supp++;
+  }else{
+   const n=Number(r.printedPosition);
+   if(r.supplementId||!Number.isInteger(n)||n<=pos||(hasSupplement&&pos===132&&supp!==88))throw Error('Invalid MB position '+route);
+   pos=n;
+  }
+  if(mbByRoute.has(route)||seen.has(route)||(!r.sa&&r.kind!=='speaker')||!r.te||!r.en||!r.hi||!r.art||!Number.isInteger(r.art.tile)||r.art.tile<0||r.art.tile>15)throw Error('Invalid MB row '+route);
+  seen.add(route);pending.push({id:route,r,m,p,c,index:mbAllRows.length+pending.length});
  }
+ if(hasSupplement&&(supp!==88||pos!==169||rows.length!==258||m.supplementCount!==88||m.basePositive!==169))throw Error('Incomplete Adi 64/64a');
+ for(const item of pending){mbByRoute.set(item.id,item);mbAllRows.push(item)}
  mbChapters.set(key,{m,rows});
 }
 function mbRecord(id){return mbByRoute.get(String(id))||null}
 function mbLast(){return mbRecord(get('mb-last-id'))}
 function mbRecent(){return get('last-reader-v3')==='mb'?mbLast():null}
 function mbPublished(){return mbChapters.size+' '+mbT().chapters+' · '+mbAllRows.length.toLocaleString('en-US')+' '+mbT().passages}
-function mbLabel(r){return r.kind==='speaker'?mbT().speaker:r.kind==='invocation'?mbT().invocation:r.printedPosition}
+function mbLabel(r){return r.supplementId==='64a'?((lang==='te'?'అనుబంధం':lang==='hi'?'परिशिष्ट':'Supplement')+' '+r.printedPosition):r.kind==='speaker'?mbT().speaker:r.kind==='invocation'?mbT().invocation:r.printedPosition}
 function mbStart(p=1,c=1){return mbAllRows.find(x=>x.p===p&&x.c===c)?.id}
 function mbResume(){const rec=mbLast();gGo(rec?.id||mbAllRows[0]?.id||'book-1')}
 function mbMove(dir){const x=mbRecord(location.hash.slice(1));if(!x)return;const y=mbAllRows[x.index+dir];if(y)gGo(y.id);else if(dir>0)gGo('mb-index.'+x.p)}
 function mbBookPage(p=1){
  const a=G(),t=mbT(),last=mbLast();p=Number.isInteger(p)&&p>=1&&p<=18?p:1;
  const chapters=[...mbChapters.values()].filter(x=>x.m.parva===p);
- $('main').innerHTML='<div class="g-breadcrumb"><button onclick="gGo(\'library\')">'+a[0]+'</button><span aria-hidden="true">›</span><span>'+attr(L[5])+'</span></div><section class="g-book-banner">'+gArt(1)+'<div><p class="g-book-sa" lang="sa">महाभारतम्</p><h1>'+attr(L[5])+'</h1><p>'+attr((gDesc[lang]||gDesc.en)[1])+'</p><span class="g-status active-status"><span aria-hidden="true"></span>'+attr(mbPublished())+'</span><p>'+attr(t.progress)+'</p><div class="g-button-row"><button class="g-primary" onclick="mbResume()">'+a[last?5:13]+' →</button>'+(last?'<button class="g-secondary" onclick="gGo(\''+mbAllRows[0].id+'\')">'+a[13]+'</button>':'')+'</div></div><button class="g-save-book" aria-label="'+attr(a[21]+' · '+L[5])+'" aria-pressed="'+saved(1)+'" onclick="toggle(1)">'+icon('mark')+'</button></section><div class="g-toc-layout"><aside class="g-toc-kandas"><h2>'+t.parva+'</h2>'+Array.from({length:18},(_,j)=>{const i=j+1,num=[...mbChapters.values()].filter(x=>x.m.parva===i).length;return '<button class="g-kanda '+(p===i?'g-selected':'')+'" '+(num?'onclick="gGo(\'mb-index.'+i+'\')"':'disabled')+'><span class="g-kanda-num" aria-hidden="true">'+String(i).padStart(2,'0')+'</span><span><strong>'+attr(mbParva(i))+'</strong><small>'+(num?num+' '+t.chapters:t.notReady)+'</small></span>'+(num?'<span class="g-kanda-arrow" aria-hidden="true">›</span>':'')+'</button>'}).join('')+'</aside><section class="g-sargas"><div class="g-section-title"><h2>'+attr(mbParva(p))+'</h2><p>'+chapters.length+' '+t.chapters+'</p></div><div class="g-chapter-list">'+chapters.map(({m,rows})=>'<button class="g-chapter" onclick="gGo(\''+mbStart(p,m.chapter)+'\')"><span class="g-chapter-num">'+m.chapter+'</span><span><strong>'+attr(mbTitle(m))+'</strong><small>'+rows.length+' '+t.passages+'</small></span><span aria-hidden="true">›</span></button>').join('')+(!chapters.length?'<p class="g-empty">'+t.notReady+'</p>':'')+'</div></section></div>';
+ $('main').innerHTML='<div class="g-breadcrumb"><button onclick="gGo(\'library\')">'+a[0]+'</button><span aria-hidden="true">›</span><span>'+attr(L[5])+'</span></div><section class="g-book-banner">'+gArt(1)+'<div><p class="g-book-sa" lang="sa">महाभारतम्</p><h1>'+attr(L[5])+'</h1><p>'+attr((gDesc[lang]||gDesc.en)[1])+'</p><span class="g-status active-status"><span aria-hidden="true"></span>'+attr(mbPublished())+'</span><p>'+attr(t.progress)+'</p><div class="g-button-row"><button class="g-primary" onclick="mbResume()">'+a[last?5:13]+' →</button>'+(last?'<button class="g-secondary" onclick="gGo(\''+mbAllRows[0].id+'\')">'+a[13]+'</button>':'')+'</div></div><button class="g-save-book" aria-label="'+attr(a[21]+' · '+L[5])+'" aria-pressed="'+saved(1)+'" onclick="toggle(1)">'+icon('mark')+'</button></section><div class="g-toc-layout"><aside class="g-toc-kandas"><h2>'+t.parva+'</h2>'+Array.from({length:18},(_,j)=>{const i=j+1,num=[...mbChapters.values()].filter(x=>x.m.parva===i).length;return '<button class="g-kanda '+(p===i?'g-selected':'')+'" '+(num?'onclick="gGo(\'mb-index.'+i+'\')"':'disabled')+'><span class="g-kanda-num" aria-hidden="true">'+String(i).padStart(2,'0')+'</span><span><strong>'+attr(mbParva(i))+'</strong><small>'+(num?num+' '+t.chapters:t.notReady)+'</small></span>'+(num?'<span class="g-kanda-arrow" aria-hidden="true">›</span>':'')+'</button>'}).join('')+'</aside><section class="g-sargas"><div class="g-section-title"><h2>'+attr(mbParva(p))+'</h2><p>'+chapters.length+' '+t.chapters+'</p></div><div class="g-chapter-list">'+chapters.map(({m,rows})=>'<button class="g-chapter" onclick="gGo(\''+mbStart(p,m.chapter)+'\')"><span class="g-chapter-num">'+m.chapter+'</span><span><strong>'+attr(mbTitle(m))+'</strong><small>'+rows.length+' '+t.passages+(m.supplementCount?' · '+attr((lang==='te'?'అనుబంధం':lang==='hi'?'परिशिष्ट':'Supplement')+' '+m.supplementCount):'')+'</small></span><span aria-hidden="true">›</span></button>').join('')+(!chapters.length?'<p class="g-empty">'+t.notReady+'</p>':'')+'</div></section></div>';
 }
 function mbSource(m,r){
  const t=mbT(),alt=r.alt,notes=Array.isArray(r.notes)?r.notes.join(' · '):String(r.notes||'');
