@@ -18,7 +18,7 @@ function toggleTheme(){save('theme',nightMode()?'day':'night');render()}
 function resumeCard(){
  const D=designWords(),W=wording[lang]||wording.en,T=ui[lang]||ui.en
  let b=Number(get('volume'))||1,c=Number(get('sarga'))||1,v=String(get('verse')||1)
- const rows=volume(b)?.[c-1],row=(b>=5)?rows?.find(r=>String(r.no)===v):rows?.[Number(v)-1]
+ const rows=volume(b)?.[c-1],row=exactRamayanaRoute(b,c)?rows?.find(r=>String(r.no)===v):rows?.[Number(v)-1]
  const hasLast=Boolean(get('verse')&&row)
  if(!hasLast){b=1;c=1;v='1'}
  const subtitle=hasLast?bookName(b)+' · '+W[0]+' '+c+' · '+T[3]+' '+v:D.first
@@ -75,7 +75,7 @@ const gKandaHi=['बालकाण्ड','अयोध्याकाण्ड
 function gKanda(i){return (lang==='te'?gKandaTe:lang==='hi'?gKandaHi:gKandaEn)[i-1]}
 function gGo(id){const target=String(id==null?'library':id);if(location.hash==='#'+target){render();return}go(target)}
 function gArray(k){try{const a=JSON.parse(get(k)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
-function gRecord(id){const m=/^([1-7])\.(\d+)\.(\d+(?:\.\d+)?)$/.exec(String(id));if(!m)return null;const b=+m[1],c=+m[2],v=+m[3],rows=volume(b)?.[c-1];if(!rows)return null;let r=b>=5?rows.find(x=>x.id===id):rows[v-1];if(!r)return null;return {r,b,c,id:b>=5?r.id:b+'.'+c+'.'+v}}
+function gRecord(id){const m=/^([1-7])\.(\d+)\.(\d+(?:\.\d+)?)$/.exec(String(id));if(!m)return null;const b=+m[1],c=+m[2],v=+m[3],rows=volume(b)?.[c-1];if(!rows)return null;let r=exactRamayanaRoute(b,c)?rows.find(x=>x.id===id):rows[v-1];if(!r)return null;return {r,b,c,id:exactRamayanaRoute(b,c)?r.id:b+'.'+c+'.'+v}}
 function gLast(){const b=Number(get('volume'))||1,c=Number(get('sarga'))||1,v=String(get('verse')||1);return get('verse')?gRecord(b+'.'+c+'.'+v):null}
 function gRemember(id){const rec=gRecord(id);if(!rec)return;const a=gArray('history-v2').filter(x=>x!==rec.id);save('history-v2',JSON.stringify([rec.id,...a].slice(0,24)))}
 function gSavedVerse(id){return gArray('verse-saves-v2').includes(id)}
@@ -120,7 +120,7 @@ function gSearchData(q,kind){
  if(want('chapter'))for(let b=1;b<=volumes.length;b++)for(let i=1;i<=volume(b).length&&out.length<31;i++)if(gTitleMatch(i,b,q))push({kind:'chapter',to:b+'.'+i+'.'+(b>=5?volume(b)[i-1][0].no:1),title:chapterTitle(i,b),meta:gKanda(b)+' · '+i+' · '+volume(b)[i-1].length+' '+a[19]});
  if(want('chapter'))for(let i=0;i<9;i++)if([books[lang][i+1][0],books.en[i+1][0],books.te[i+1][0]].some(hit))push({kind:'chapter',to:String(i),title:books[lang][i+1][0],meta:L[4+Math.floor(i/3)]+' · '+a[8]});
  if(want('verse')&&q.length>=3&&!exact)outer:for(let b=1;b<=volumes.length;b++)for(let c=1;c<=volume(b).length;c++)for(const [v,r] of volume(b)[c-1].entries()){
- if(out.length>=61)break outer;const id=b>=5?r.id:b+'.'+c+'.'+(v+1);
+ if(out.length>=61)break outer;const id=exactRamayanaRoute(b,c)?r.id:b+'.'+c+'.'+(v+1);
  if([id,r.sa,r[lang],r.te,r.en,r.hi].some(hit))push({kind:'verse',to:id,title:chapterTitle(c,b),meta:gKanda(b)+' · '+id,body:r[lang]||r.en})
  }
  return out
