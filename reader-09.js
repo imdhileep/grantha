@@ -18,7 +18,7 @@ function toggleTheme(){save('theme',nightMode()?'day':'night');render()}
 function resumeCard(){
  const D=designWords(),W=wording[lang]||wording.en,T=ui[lang]||ui.en
  let b=Number(get('volume'))||1,c=Number(get('sarga'))||1,v=String(get('verse')||1)
- const rows=volume(b)?.[c-1],row=(b===5||b===6)?rows?.find(r=>String(r.no)===v):rows?.[Number(v)-1]
+ const rows=volume(b)?.[c-1],row=(b>=5)?rows?.find(r=>String(r.no)===v):rows?.[Number(v)-1]
  const hasLast=Boolean(get('verse')&&row)
  if(!hasLast){b=1;c=1;v='1'}
  const subtitle=hasLast?bookName(b)+' · '+W[0]+' '+c+' · '+T[3]+' '+v:D.first
@@ -74,7 +74,7 @@ const gKandaHi=['बालकाण्ड','अयोध्याकाण्ड
 function gKanda(i){return (lang==='te'?gKandaTe:lang==='hi'?gKandaHi:gKandaEn)[i-1]}
 function gGo(id){const target=String(id==null?'library':id);if(location.hash==='#'+target){render();return}go(target)}
 function gArray(k){try{const a=JSON.parse(get(k)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
-function gRecord(id){const m=/^([1-6])\.(\d+)\.(\d+(?:\.\d+)?)$/.exec(String(id));if(!m)return null;const b=+m[1],c=+m[2],v=+m[3],rows=volume(b)?.[c-1];if(!rows)return null;let r=b>=5?rows.find(x=>x.id===id):rows[v-1];if(!r)return null;return {r,b,c,id:b>=5?r.id:b+'.'+c+'.'+v}}
+function gRecord(id){const m=/^([1-7])\.(\d+)\.(\d+(?:\.\d+)?)$/.exec(String(id));if(!m)return null;const b=+m[1],c=+m[2],v=+m[3],rows=volume(b)?.[c-1];if(!rows)return null;let r=b>=5?rows.find(x=>x.id===id):rows[v-1];if(!r)return null;return {r,b,c,id:b>=5?r.id:b+'.'+c+'.'+v}}
 function gLast(){const b=Number(get('volume'))||1,c=Number(get('sarga'))||1,v=String(get('verse')||1);return get('verse')?gRecord(b+'.'+c+'.'+v):null}
 function gRemember(id){const rec=gRecord(id);if(!rec)return;const a=gArray('history-v2').filter(x=>x!==rec.id);save('history-v2',JSON.stringify([rec.id,...a].slice(0,24)))}
 function gSavedVerse(id){return gArray('verse-saves-v2').includes(id)}
@@ -130,7 +130,7 @@ function gReaderEnhance(){const a=G(),rec=gRecord(location.hash.slice(1)),i=rec?
 }
 function gRender(){
  const a=G();document.documentElement.className=nightMode()?'grantha-night':'';document.documentElement.lang=lang;
- n=/^#[0-8]$/.test(location.hash)?+location.hash.slice(1):null;const verse=verseNo(),hash=location.hash.slice(1),bm=/^book-([0-2])(?:-([1-6]))?$/.exec(hash);
+ n=/^#[0-8]$/.test(location.hash)?+location.hash.slice(1):null;const verse=verseNo(),hash=location.hash.slice(1),bm=/^book-([0-2])(?:-([1-7]))?$/.exec(hash);
  mine=hash==='saved';L=books[lang][0];document.title='Grantha · '+(mine?a[2]:hash==='search'?a[1]:bm?L[4+Number(bm[1])]:a[0]);
  const active=mine?2:hash==='search'?1:0;
  $('header').innerHTML='<div class="bar g-bar"><button class="brand" onclick="gGo(\'library\')" aria-label="Grantha · '+attr(a[0])+'">'+icon('logo')+'Grantha</button><nav aria-label="'+attr(a[0])+'"><span aria-hidden="true" class="g-nav-indicator" data-slide="'+(gNavPrevious!==null&&gNavPrevious!==active)+'" style="--active-tab:'+active+';--from-tab:'+(gNavPrevious??active)+'"></span>'+[['library','book',0],['search','search',1],['saved','mark',2]].map(([r,k,i])=>'<button class="'+(active===i?'active':'')+'" '+(active===i?'aria-current="page"':'')+' onclick="gGo(\''+r+'\')">'+(k==='search'?'<span class="g-search-icon" aria-hidden="true">⌕</span>':icon(k))+a[i]+'</button>').join('')+'</nav><div class="bar-actions"><button class="g-quick-trigger" aria-label="'+attr(a[14])+'" title="'+attr(a[14])+' (Ctrl/⌘ K)" onclick="gQuickOpen()">⌕</button><label class="lang">'+icon('globe')+L[0]+' ﹀<select aria-label="'+attr(a[30])+'" onchange="switchLanguage(this.value)">'+Object.keys(books).map(k=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+attr(books[k][0][0])+'</option>').join('')+'<option value="more">🌐 More languages ↗</option></select></label><button class="theme-switch" onclick="toggleTheme()" title="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-label="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-pressed="'+nightMode()+'">'+(nightMode()?'☀':'☾')+'</button></div></div>';
