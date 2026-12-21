@@ -33,12 +33,15 @@ function mbRegister(m,rows){
    supp++;
   }else{
    const n=Number(r.printedPosition);
-   if(r.supplementId||!Number.isInteger(n)||n<=pos||(hasSupplement&&pos===132&&supp!==88)||(hasVana107a&&supp>0))throw Error('Invalid MB position '+route);
+   const vina161=p===3&&c===161,expected161=pending.length===80?180:pending.length;
+   if(vina161&&(n!==expected161||r.id!=='vana-3-161-'+n))throw Error('Invalid literal Vana161 order '+route);
+   if(r.supplementId||!Number.isInteger(n)||(!vina161&&n<=pos)||(hasSupplement&&pos===132&&supp!==88)||(hasVana107a&&supp>0))throw Error('Invalid MB position '+route);
    pos=n;
   }
   if(mbByRoute.has(route)||seen.has(route)||(!r.sa&&r.kind!=='speaker'&&!(p===2&&c===96&&Number(r.printedPosition)>=25&&Number(r.printedPosition)<=29&&r.kind==='lacuna'&&r.alt?.sa))||!r.te||!r.en||!r.hi||!r.art||!Number.isInteger(r.art.tile)||r.art.tile<0||r.art.tile>15)throw Error('Invalid MB row '+route);
   seen.add(route);pending.push({id:route,r,m,p,c,index:mbAllRows.length+pending.length});
  }
+ if(p===3&&c===161&&(rows.length!==86||pos!==85||m.literalOutOfOrder?.position!=='180'||m.literalOutOfOrder?.missingPrimary!=='80'))throw Error('Incomplete literal Vana161 sequence');
  if(hasVana107a&&(supp!==24||pos!==45||rows.length!==70||m.supplementCount!==24||m.basePositive!==45))throw Error('Incomplete Vana107/107a');
  if(hasSupplement&&(supp!==88||pos!==169||rows.length!==258||m.supplementCount!==88||m.basePositive!==169))throw Error('Incomplete Adi 64/64a');
  for(const item of pending){mbByRoute.set(item.id,item);mbAllRows.push(item)}
