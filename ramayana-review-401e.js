@@ -1,0 +1,29 @@
+/* Kishkindha 1.61–66. Preserve earlier readings, reuse checked scenes. */
+(function(){
+ const rows=[{"no":61,"sa":"सौमित्रे पश्य पम्पायाश्चित्रासु वनराजिषु। किंनरा नरशार्दूल विचरन्ति यतस्ततः॥ ६१॥","te":"సౌమిత్రీ, నరశార్దూలా, పంపా సరస్సు చుట్టూ ఉన్న అందమైన వనాల వరుసల్లో కిన్నరులు అటూ ఇటూ విహరిస్తున్నారు. చూడు.","en":"Saumitra, tiger among men, look at the kinnaras wandering here and there among the beautiful stretches of woodland around Pampa.","hi":"सौमित्र, नरश्रेष्ठ, देखो, पम्पा के चारों ओर की मनोहर वनपंक्तियों में किन्नर इधर-उधर विचर रहे हैं।","tile":6,"teCaption":"పంపా తీరం వద్ద కిన్నరులు","enCaption":"Kinnaras by Pampa","notes":"Primary Wikisource reading retained."},{"no":62,"sa":"इमानि शुभगन्धीनि पश्य लक्ष्मण सर्वशः। नलिनानि प्रकाशन्ते जले तरुणसूर्यवत्॥ ६२॥","te":"లక్ష్మణా, నలువైపులా సువాసనలు వెదజల్లుతున్న ఈ తామరలను చూడు. నీటిలో అవి ఉదయించే సూర్యుడిలా మెరుస్తున్నాయి.","en":"Lakshmana, look at these fragrant lotuses all around us, shining in the water like the rising sun.","hi":"लक्ष्मण, चारों ओर सुगंध बिखेरते इन कमलों को देखो। ये जल में उगते सूर्य की तरह चमक रहे हैं।","tile":7,"teCaption":"ఉదయసూర్యునిలా మెరిసే తామరలు","enCaption":"Lotuses like the rising sun","notes":"Primary Wikisource reading retained."},{"no":63,"sa":"एषा प्रसन्नसलिला पद्मनीलोत्पलायुता। हंसकारण्डवाकीर्णा पम्पा सौगन्धिकायुता॥ ६३॥","te":"నిర్మలమైన నీటితో, తామరలతో, నీలి కలువలతో, సుగంధ పుష్పాలతో ఈ పంపా సరస్సు నిండి ఉంది. హంసలు, కారండవ పక్షులు అంతటా విహరిస్తున్నాయి.","en":"Pampa has clear water, lotuses, blue water lilies and fragrant blossoms. Swans and waterfowl called karandavas fill the lake.","hi":"निर्मल जल वाली इस पम्पा में कमल, नीले उत्पल और सुगंधित फूल हैं। हंस और कारण्डव पक्षी चारों ओर फैले हैं।","tile":8,"teCaption":"పంపాలో హంసలు, కలువలు","enCaption":"Swans and lilies at Pampa","notes":"Primary Wikisource reading retained."},{"no":64,"sa":"जले तरुणसूर्याभैः षट्पदाहतकेसरैः। पङ्कजैः शोभते पम्पा समन्तादभिसंवृता॥ ६४॥","te":"ఉదయసూర్యుడిలా మెరిసే తామరలు నీటిలో నలువైపులా విరిశాయి. వాటి కేసరాలపై తుమ్మెదలు వాలుతున్నాయి. ఆ తామరలతో పంపా శోభిస్తోంది.","en":"Pampa shines with lotuses spread across the water like the rising sun, their stamens stirred by bees.","hi":"पम्पा के जल में चारों ओर उगते सूर्य जैसे कमल खिले हैं। भौंरे उनके केसरों को हिला रहे हैं। इन कमलों से पम्पा शोभित है।","tile":9,"teCaption":"తామర కేసరాలపై తుమ్మెదలు","enCaption":"Bees among lotus stamens","notes":"Primary Wikisource reading retained."},{"no":65,"sa":"चक्रवाकयुता नित्यं चित्रप्रस्थवनान्तरा। मातङ्गमृगयूथैश्च शोभते सलिलार्थिभिः॥ ६५॥","te":"చక్రవాక పక్షులు ఎప్పుడూ ఉండే ఈ సరస్సు చుట్టూ అందమైన ఎత్తైన ప్రదేశాలు, అడవులు ఉన్నాయి. నీటి కోసం వచ్చే ఏనుగుల మందలతో, జింకల గుంపులతో పంపా అందంగా కనిపిస్తోంది.","en":"Chakravaka birds are always here. Pampa, surrounded by lovely uplands and woods, is beautiful with herds of elephants and deer coming for water.","hi":"चक्रवाक पक्षी यहाँ सदा रहते हैं। रमणीय पठारों और वनों से घिरी पम्पा जल की तलाश में आते हाथियों और हिरणों के झुंडों से शोभित है।","tile":10,"teCaption":"నీటి దగ్గర ఏనుగులు, జింకలు","enCaption":"Elephants and deer at the water","notes":"Primary Wikisource reading retained."},{"no":66,"sa":"पवनाहतवेगाभिरूर्मिभिर्विमलेऽम्भसि। पङ्कजानि विराजन्ते ताड्यमानानि लक्ष्मण॥ ६६॥","te":"లక్ష్మణా, గాలి వేగానికి నిర్మలమైన నీటిలో అలలు లేస్తున్నాయి. ఆ అలల తాకిడికి ఊగుతున్న తామరలు ఎంత అందంగా మెరుస్తున్నాయో చూడు.","en":"Lakshmana, see how beautifully the lotuses gleam as swift wind-driven waves strike them in the clear water.","hi":"लक्ष्मण, निर्मल जल में हवा से उठी तेज़ लहरों की थपेड़ें खाकर भी कमल कितने सुंदर चमक रहे हैं।","tile":11,"teCaption":"అలల్లో ఊగే తామరలు","enCaption":"Lotuses on the waves","notes":"Primary Wikisource reading retained."}],chapter=volumes[3][0],atlas=2200;
+ if(chapter.length!==130)throw Error('Unexpected Kishkindha1 count');
+ for(const e of rows){
+  const r=chapter[e.no-1];if(r.id!=='4.1.'+e.no||(e.preserveMeaning?r.src!=='edited'||!r.hiDraft:r.src!=='draft'))throw Error('Unexpected Kishkindha1 row '+r.id);
+  const old=r.sa,art=(atlas-1)*16+e.tile;
+  r.sa=e.sa;if(!e.preserveMeaning){r.te=e.te;r.en=e.en;}r.hi=e.hi;r.src='edited';r.hiDraft=false;r.sourcePrintedPosition=e.no;r.sourceWitness='primary';r.img=art;
+  r.variant=[r.variant,'Prior/alternate reading: '+old,e.notes].filter(Boolean).join(' · ');
+  kiScenes[art-240]=[e.teCaption,e.enCaption];
+ }
+ const scenes=[["చెట్టు మీద కూస్తున్న కాకి", "Crow on a tree"], ["కాకిని చూస్తున్న రాముడు", "Rama watches the crow"], ["పూల కొమ్మలపై పక్షులు", "Birds in flowering branches"], ["తిలకపు పూల దగ్గర తుమ్మెద", "Bee near tilaka blossoms"], ["గాలిలో ఊగే అశోకపు పూలు", "Ashoka flowers in the wind"], ["మామిడిచెట్ల పూత", "Mango trees in bloom"]];
+ for(const [i,caption] of scenes.entries()){
+  const row=chapter[54+i],art=(atlas-1)*16+i;
+  if(row.id!=='4.1.'+(55+i)||row.src!=='edited')throw Error('Unexpected Kishkindha scene');
+  row.img=art;
+  kiScenes[art-240]=caption;
+ }
+ const prior=firstSarga;
+ firstSarga=function(v){
+  prior(v);
+  if(bookNo()!==4||coords()[0]!==1)return;
+  const main=$('main'),h=main.innerHTML.replace('61–130','67–130'),at=h.lastIndexOf('</details></article>');
+  if(at<0)throw Error('Kishkindha1 source panel missing');
+  const note=lang==='te'?'61–66 మూలపాఠంతో సవరించాం. 67–130 పరిశీలన మిగిలింది.':lang==='hi'?'61–66 मूल पाठ से संशोधित। 67–130 की समीक्षा शेष है।':'61–66 reviewed against the source. Review of 67–130 remains.';
+  const source='<p>4.1.61–66 · <a href="https://sa.wikisource.org/w/index.php?title=रामायणम्/किष्किन्धाकाण्डम्/सर्गः_१&amp;oldid=352134" target="_blank" rel="noopener">Sanskrit Wikisource (oldid 352134)</a> · <a href="https://sanskritdocuments.org/sites/valmikiramayan/kish/sarga1/kishkindhaitrans1.htm" target="_blank" rel="noopener">Sanskrit Documents (ITRANS alternate)</a></p><p>'+attr(note)+'</p>';
+  main.innerHTML=h.slice(0,at)+source+h.slice(at);
+ };
+})();
