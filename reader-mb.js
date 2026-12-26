@@ -33,6 +33,9 @@ function mbRegister(m,rows){
    const expected='64a.'+(supp+1);
    if(!hasSupplement||pos!==132||supp>=88||r.printedPosition!==expected||r.id!=='adi-1-64a-'+(supp+1)||r.originalContainer!=='adi-1-64-132')throw Error('Invalid supplement '+route);
    supp++;
+  }else if(p===7&&c===114&&r.printedPosition==='51–52'){
+   if(pos!==50||r.id!=='drona-7-114-51'||!r.sa.includes('5-114-52')||m.printedStanzaFinal!==103)throw Error('Invalid Drona114 combined group '+route);
+   pos=52;
   }else{
    const n=Number(r.printedPosition);
    const vina161=p===3&&c===161,expected161=pending.length===80?180:pending.length;
@@ -49,7 +52,7 @@ function mbRegister(m,rows){
  for(const item of pending){mbByRoute.set(item.id,item);mbAllRows.push(item)}
  mbChapters.set(key,{m,rows});
 }
-function mbRecord(id){return mbByRoute.get(String(id))||null}
+function mbRecord(id){const key=String(id);return mbByRoute.get(key)||((key==='mb.7.114.51'||key==='mb.7.114.52')?mbByRoute.get('mb.7.114.51–52'):null)||null}
 function mbLast(){return mbRecord(get('mb-last-id'))}
 function mbRecent(){return get('last-reader-v3')==='mb'?mbLast():null}
 function mbPublished(){return mbChapters.size+' '+mbT().chapters+' · '+mbAllRows.length.toLocaleString('en-US')+' '+mbT().passages}
