@@ -57,7 +57,7 @@ function mbLast(){return mbRecord(get('mb-last-id'))}
 function mbRecent(){return get('last-reader-v3')==='mb'?mbLast():null}
 function mbPublished(){return mbChapters.size+' '+mbT().chapters+' · '+mbAllRows.length.toLocaleString('en-US')+' '+mbT().passages}
 function mbLabel(r){return r.id==='shanti-12-12-12'?'12–13':r.id==='karna-8-76-25'?'25–26':(r.supplementId==='64a'||r.supplementId==='107a')?((lang==='te'?'అనుబంధం':lang==='hi'?'परिशिष्ट':'Supplement')+' '+r.printedPosition):r.kind==='speaker'?mbT().speaker:r.kind==='invocation'?mbT().invocation:r.printedPosition}
-function mbStart(p=1,c=1){return mbAllRows.find(x=>x.p===p&&x.c===c)?.id}
+function mbStart(p=1,c=1){if(typeof p!=='number'||typeof c!=='number')return undefined;const key=mbChapterKey(p,c),ch=mbChapters.get(key);return ch?'mb.'+key+'.'+ch.rows[0].printedPosition:undefined}
 function mbResume(){const rec=mbLast();gGo(rec?.id||mbAllRows[0]?.id||'book-1')}
 function mbGapRoute(p,c){return mbSourceGaps.has(mbChapterKey(p,c))?'mb.'+p+'.'+c+'.0':null;}
 function mbGapVisible(p,c){let n=c-1;while(n>0&&mbSourceGaps.has(mbChapterKey(p,n)))n--;return n>0?mbChapters.has(mbChapterKey(p,n)):(p===9&&c===1&&mbChapters.has('8.101'));}
