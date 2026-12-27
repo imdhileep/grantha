@@ -52,11 +52,11 @@ function mbRegister(m,rows){
  for(const item of pending){mbByRoute.set(item.id,item);mbAllRows.push(item)}
  mbChapters.set(key,{m,rows});
 }
-function mbRecord(id){const key=String(id);return mbByRoute.get(key)||((key==='mb.7.114.51'||key==='mb.7.114.52')?mbByRoute.get('mb.7.114.51–52'):null)||(key==='mb.8.76.26'?mbByRoute.get('mb.8.76.25'):null)||null}
+function mbRecord(id){const key=String(id);return mbByRoute.get(key)||((key==='mb.7.114.51'||key==='mb.7.114.52')?mbByRoute.get('mb.7.114.51–52'):null)||(key==='mb.8.76.26'?mbByRoute.get('mb.8.76.25'):null)||(key==='mb.12.12.13'?mbByRoute.get('mb.12.12.12'):null)||null}
 function mbLast(){return mbRecord(get('mb-last-id'))}
 function mbRecent(){return get('last-reader-v3')==='mb'?mbLast():null}
 function mbPublished(){return mbChapters.size+' '+mbT().chapters+' · '+mbAllRows.length.toLocaleString('en-US')+' '+mbT().passages}
-function mbLabel(r){return r.id==='karna-8-76-25'?'25–26':(r.supplementId==='64a'||r.supplementId==='107a')?((lang==='te'?'అనుబంధం':lang==='hi'?'परिशिष्ट':'Supplement')+' '+r.printedPosition):r.kind==='speaker'?mbT().speaker:r.kind==='invocation'?mbT().invocation:r.printedPosition}
+function mbLabel(r){return r.id==='shanti-12-12-12'?'12–13':r.id==='karna-8-76-25'?'25–26':(r.supplementId==='64a'||r.supplementId==='107a')?((lang==='te'?'అనుబంధం':lang==='hi'?'परिशिष्ट':'Supplement')+' '+r.printedPosition):r.kind==='speaker'?mbT().speaker:r.kind==='invocation'?mbT().invocation:r.printedPosition}
 function mbStart(p=1,c=1){return mbAllRows.find(x=>x.p===p&&x.c===c)?.id}
 function mbResume(){const rec=mbLast();gGo(rec?.id||mbAllRows[0]?.id||'book-1')}
 function mbGapRoute(p,c){return mbSourceGaps.has(mbChapterKey(p,c))?'mb.'+p+'.'+c+'.0':null;}
