@@ -15,7 +15,7 @@
   if(bookNo()!==5||coords()[0]!==47)return;
   const main=$('main'),h=main.innerHTML,at=h.lastIndexOf('</details></article>');
   const note=lang==='te'?'38 పాత మార్గాలను కాపాడాం; సంబంధిత పాఠభేదాలను విడిగా ఉంచాం. నిపుణుల సమీక్ష మిగిలింది.':lang==='hi'?'38 पुराने मार्ग सुरक्षित; सम्बन्धित पाठभेद पृथक रखे हैं। विशेषज्ञ समीक्षा शेष है।':'38 legacy IDs retained; differing related readings preserved separately. Expert review remains.';
-  const panel=rows[coords()[1]-1]; const source='<p>'+attr((lang==='te'?panel?.teCaption:panel?.enCaption)||'')+'</p><p>5.42 printed groups 1–38; all historic IDs preserved · <a href="https://sa.wikisource.org/w/index.php?title=रामायणम्/सुन्दरकाण्डम्/सर्गः_४७&amp;oldid=355156" target="_blank" rel="noopener">Displayed Sanskrit Wikisource, 38 native groups (oldid 355156)</a> · <a href="https://stotranidhi.com/hi/sundarakanda-sarga-chapter-47-in-sanskrit/amp/" target="_blank" rel="noopener">Related Stotra Nidhi, 38 native groups</a></p><p>'+attr(note)+'</p>';
+  const panel=rows[coords()[1]-1]; const source='<p>'+attr((lang==='te'?panel?.teCaption:panel?.enCaption)||'')+'</p><p>5.47 printed groups 1–38; all historic IDs preserved · <a href="https://sa.wikisource.org/w/index.php?title=रामायणम्/सुन्दरकाण्डम्/सर्गः_४७&amp;oldid=355156" target="_blank" rel="noopener">Displayed Sanskrit Wikisource, 38 native groups (oldid 355156)</a> · <a href="https://stotranidhi.com/hi/sundarakanda-sarga-chapter-47-in-sanskrit/amp/" target="_blank" rel="noopener">Related Stotra Nidhi, 38 native groups</a></p><p>'+attr(note)+'</p>';
   main.innerHTML=at<0?h+'<section class="note">'+source+'</section>':h.slice(0,at)+source+h.slice(at);
  };
 })();
