@@ -18,7 +18,7 @@ function toggleTheme(){save('theme',nightMode()?'day':'night');render()}
 function resumeCard(){
  const D=designWords(),W=wording[lang]||wording.en,T=ui[lang]||ui.en
  let b=Number(get('volume'))||1,c=Number(get('sarga'))||1,v=String(get('verse')||1)
- const rows=volume(b)?.[c-1],row=exactRamayanaRoute(b,c)?rows?.find(r=>r.id===canonicalRamayanaRoute(b+'.'+c+'.'+v)):rows?.[Number(v)-1]
+ const rows=volume(b)?.[c-1],row=(exactRamayanaRoute(b,c)||(b===1&&c===36))?rows?.find(r=>r.id===canonicalRamayanaRoute(b+'.'+c+'.'+v)):rows?.[Number(v)-1]
  const hasLast=Boolean(get('verse')&&row)
  if(!hasLast){b=1;c=1;v='1'}
  const subtitle=hasLast?bookName(b)+' · '+W[0]+' '+c+' · '+T[3]+' '+v:D.first
@@ -41,7 +41,7 @@ const i=Math.floor(n/3),base=3*i,[title,body]=books[lang][n+1]
 save('last'+i,n)
 $('main').innerHTML=`<article class="reader"><div class="row"><button onclick="go()">← ${L[mine?2:1]}</button>${i===0?'<button onclick="openVerse(1)">'+(ui[lang]||ui.en)[0]+' · 1.1.1</button>':''}<div class="tools"><button onclick="resize(-2)">A−</button><button onclick="resize(2)">A+</button><button onclick="showTranslations()">${icon('globe')} ${L[15]} ↗</button></div></div><div class="spread"><section class="left"><div class="scene" role="img" aria-label="${title}" style="background-position:${n%3*50}% ${i*50}%"></div><div class="orn">${icon('flower')}</div><strong>${L[i+4]}</strong><small>${L[i?8:7]}</small></section><section class="right"><div class="row"><small>${L[9]}</small><select aria-label="${L[9]}" onchange="go(+this.value)">${[0,1,2].map(j=>`<option value="${base+j}" ${base+j===n?'selected':''}>${j+1}. ${books[lang][base+j+1][0]}</option>`).join('')}</select></div><h2>${title}</h2><div class="reading" style="font-size:${size}px"><figure lang="sa"><div class="orn">संस्कृतम्</div><blockquote>${verses[n][1].replaceAll('/','<br>')}</blockquote><figcaption><a href="${verses[n][2]}" target="_blank" rel="noopener noreferrer">${verses[n][0]} ↗</a></figcaption></figure><h3>${meanings[lang][0]}</h3><p>${meanings[lang][n+1]}</p><h3>${L[13]}</h3><p>${body}</p></div><div class="orn">✦</div><div class="bottom"><button onclick="go(${n===base?'':n-1})">← ${n===base?L[mine?2:1]:books[lang][n][0]}</button><button onclick="go(${n===base+2?'':n+1})">${n===base+2?L[mine?2:1]:books[lang][n+2][0]} →</button></div></section></div></article>`
  }
-function resize(d){size=Math.max(15,Math.min(35,size+d));save('size',size);$('.reading').style.fontSize=size+'px'}
+function resize(d){size=Math.max(15,Math.min(35,size+d));save('size',size);$('.reading').style.fontSize=size+'px';document.querySelectorAll?.('.bp-supplement .reading').forEach(e=>e.style.fontSize=size+'px')}
 function showTranslations(){
 if(mbRecord(location.hash.slice(1))){mbTranslationDialog();return}
 const current=verseNo(),chapter=volume()[coords()[0]-1],d=$('dialog'),names=new Intl.DisplayNames([lang],{type:'language'})
@@ -75,18 +75,18 @@ const gKandaHi=['बालकाण्ड','अयोध्याकाण्ड
 function gKanda(i){return (lang==='te'?gKandaTe:lang==='hi'?gKandaHi:gKandaEn)[i-1]}
 function gGo(id){const target=String(id==null?'library':id);if(location.hash==='#'+target){render();return}go(target)}
 function gArray(k){try{const a=JSON.parse(get(k)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
-function gRecord(id){id=canonicalRamayanaRoute(id);const m=/^([1-7])\.(\d+)\.(\d+(?:\.\d+)?)$/.exec(String(id));if(!m)return null;const b=+m[1],c=+m[2],v=+m[3],rows=volume(b)?.[c-1];if(!rows)return null;let r=exactRamayanaRoute(b,c)?rows.find(x=>x.id===id):rows[v-1];if(!r)return null;return {r,b,c,id:exactRamayanaRoute(b,c)?r.id:b+'.'+c+'.'+v}}
+function gRecord(id){id=canonicalRamayanaRoute(id);const m=/^([1-7])\.(\d+)\.(\d+(?:\.\d+)?)$/.exec(String(id));if(!m)return null;const b=+m[1],c=+m[2],v=+m[3],rows=volume(b)?.[c-1];if(!rows)return null;let r=(exactRamayanaRoute(b,c)||(b===1&&c===36))?rows.find(x=>x.id===id):rows[v-1];if(!r)return null;return {r,b,c,id:(exactRamayanaRoute(b,c)||(b===1&&c===36))?r.id:b+'.'+c+'.'+v}}
 function gLast(){const b=Number(get('volume'))||1,c=Number(get('sarga'))||1,v=String(get('verse')||1);return get('verse')?gRecord(b+'.'+c+'.'+v):null}
 function gRemember(id){const rec=gRecord(id);if(!rec)return;const a=gArray('history-v2').filter(x=>canonicalRamayanaRoute(x)!==rec.id);save('history-v2',JSON.stringify([rec.id,...a].slice(0,24)))}
 function gSavedVerse(id){return gArray('verse-saves-v2').some(x=>canonicalRamayanaRoute(x)===canonicalRamayanaRoute(id))}
 function gToggleVerse(id){id=canonicalRamayanaRoute(id);const a=gArray('verse-saves-v2');save('verse-saves-v2',JSON.stringify(a.some(x=>canonicalRamayanaRoute(x)===id)?a.filter(x=>canonicalRamayanaRoute(x)!==id):[id,...a]));render()}
 function gArt(i){return '<div class="g-art" aria-hidden="true"><span class="paint" style="--x:'+i*50+'%"></span></div>'}
 function gCard(i){
- const a=G(),desc=(gDesc[lang]||gDesc.en)[i],status=i===0?volumes.flat(1).length+' '+a[7]:i===1?mbPublished():a[8];
- return '<article class="g-book-card"><button class="g-book-open" onclick="gGo(\'book-'+i+'\')" aria-label="'+attr(L[4+i]+' · '+a[10])+'">'+gArt(i)+'<div class="g-book-info"><span class="g-book-sa" lang="sa">'+gBookNames[i]+'</span><h3>'+attr(L[4+i])+'</h3><p>'+attr(desc)+'</p><span class="g-status '+(i===2?'preview':'active-status')+'"><span aria-hidden="true"></span>'+attr(status)+'</span><span class="g-open-text">'+a[10]+' <span aria-hidden="true">→</span></span></div></button><button class="g-save-book" aria-label="'+attr(a[21]+' · '+L[4+i])+'" aria-pressed="'+saved(i)+'" onclick="toggle('+i+')">'+icon('mark')+'</button></article>'
+ const a=G(),desc=(gDesc[lang]||gDesc.en)[i],status=i===0?volumes.flat(1).length+' '+a[7]:i===1?mbPublished():bpPublished();
+ return '<article class="g-book-card"><button class="g-book-open" onclick="gGo(\'book-'+i+'\')" aria-label="'+attr(L[4+i]+' · '+a[10])+'">'+gArt(i)+'<div class="g-book-info"><span class="g-book-sa" lang="sa">'+gBookNames[i]+'</span><h3>'+attr(L[4+i])+'</h3><p>'+attr(desc)+'</p><span class="g-status '+(i===2&&!bpChapters.size?'preview':'active-status')+'"><span aria-hidden="true"></span>'+attr(status)+'</span><span class="g-open-text">'+a[10]+' <span aria-hidden="true">→</span></span></div></button><button class="g-save-book" aria-label="'+attr(a[21]+' · '+L[4+i])+'" aria-pressed="'+saved(i)+'" onclick="toggle('+i+')">'+icon('mark')+'</button></article>'
 }
 function gResume(){
- const mb=mbResumeCard();if(mb)return mb;
+ const bp=bpResumeCard();if(bp)return bp;const mb=mbResumeCard();if(mb)return mb;
  const a=G(),last=gLast(),subtitle=last?gKanda(last.b)+' · '+(wording[lang]||wording.en)[0]+' '+last.c+' · '+(ui[lang]||ui.en)[3]+' '+(last.r.no||last.id.split('.').at(-1)):'';
  return '<section class="g-resume"><div><small>'+a[last?39:13]+'</small><h2>'+attr(last?chapterTitle(last.c,last.b):L[4])+'</h2>'+(last?'<p>'+attr(subtitle)+'</p>':'')+'</div><button class="g-primary" onclick="resumeBook()">'+a[last?5:13]+' <span aria-hidden="true">→</span></button></section>'
 }
@@ -112,22 +112,22 @@ function gSearchPage(){const a=G();$('main').innerHTML='<div class="g-section-ti
 function gSetSearch(v){gSearchQuery=v;clearTimeout(gSearchTimer);gSearchTimer=setTimeout(()=>{if($('#gSearchResults'))gDoSearch()},150)}
 function gSearchFilter(k){gSearchKind=k;gSearchPage();const e=$('#gSearchInput');e?.focus?.()}
 function gSearchData(q,kind){
- const mb=mbSearchData(q,kind);if(mbRecord(q)&&(kind==='all'||kind==='verse'))return mb;
+ const bp=bpSearchData(q,kind);if(bpRecord(q)&&(kind==='all'||kind==='verse'))return bp;const mb=mbSearchData(q,kind);if(mbRecord(q)&&(kind==='all'||kind==='verse'))return mb;
  const pinned=gRecord(q);if(pinned&&(kind==='all'||kind==='verse'))return [{kind:'verse',to:pinned.id,title:chapterTitle(pinned.c,pinned.b),meta:gKanda(pinned.b)+' · '+pinned.id,body:pinned.r[lang]||pinned.r.en},...mb];
- const out=mb,a=G(),hit=x=>gNorm(x).includes(q),push=x=>{if(out.length<61)out.push(x)},want=k=>kind==='all'||kind===k;
- if(want('book'))for(let i=0;i<3;i++)if(!q||[L[4+i],books.te[0][4+i],books.en[0][4+i],books.hi[0][4+i],gBookNames[i],(gDesc[lang]||gDesc.en)[i]].some(hit))push({kind:'book',to:'book-'+i,title:L[4+i],meta:i===1?mbPublished():i===2?a[8]:a[35]});
+ const out=mb.concat(bp),a=G(),hit=x=>gNorm(x).includes(q),push=x=>{if(out.length<61)out.push(x)},want=k=>kind==='all'||kind===k;
+ if(want('book'))for(let i=0;i<3;i++)if(!q||[L[4+i],books.te[0][4+i],books.en[0][4+i],books.hi[0][4+i],gBookNames[i],(gDesc[lang]||gDesc.en)[i]].some(hit))push({kind:'book',to:'book-'+i,title:L[4+i],meta:i===1?mbPublished():i===2?bpPublished():a[35]});
  if(!q)return out;
  const exact=gRecord(q);if(exact&&want('verse'))push({kind:'verse',to:exact.id,title:chapterTitle(exact.c,exact.b),meta:gKanda(exact.b)+' · '+exact.id,body:exact.r[lang]||exact.r.en});
  if(want('chapter'))for(let b=1;b<=volumes.length;b++)for(let i=1;i<=volume(b).length&&out.length<31;i++)if(gTitleMatch(i,b,q))push({kind:'chapter',to:b+'.'+i+'.'+(b>=5?volume(b)[i-1][0].no:1),title:chapterTitle(i,b),meta:gKanda(b)+' · '+i+' · '+volume(b)[i-1].length+' '+a[19]});
- if(want('chapter'))for(let i=0;i<9;i++)if([books[lang][i+1][0],books.en[i+1][0],books.te[i+1][0]].some(hit))push({kind:'chapter',to:String(i),title:books[lang][i+1][0],meta:L[4+Math.floor(i/3)]+' · '+a[8]});
+ if(want('chapter'))for(let i=0;i<(bpChapters.size?6:9);i++)if([books[lang][i+1][0],books.en[i+1][0],books.te[i+1][0]].some(hit))push({kind:'chapter',to:String(i),title:books[lang][i+1][0],meta:L[4+Math.floor(i/3)]+' · '+a[8]});
  if(want('verse')&&q.length>=3&&!exact)outer:for(let b=1;b<=volumes.length;b++)for(let c=1;c<=volume(b).length;c++)for(const [v,r] of volume(b)[c-1].entries()){
- if(out.length>=61)break outer;const id=exactRamayanaRoute(b,c)?r.id:b+'.'+c+'.'+(v+1);
+ if(out.length>=61)break outer;const id=(exactRamayanaRoute(b,c)||(b===1&&c===36))?r.id:b+'.'+c+'.'+(v+1);
  if([id,r.sa,r[lang],r.te,r.en,r.hi].some(hit))push({kind:'verse',to:id,title:chapterTitle(c,b),meta:gKanda(b)+' · '+id,body:r[lang]||r.en})
  }
  return out
 }
 function gDoSearch(){const a=G(),q=gNorm(gSearchQuery),all=gSearchData(q,gSearchKind),shown=all.slice(0,60);$('#gSearchCount').textContent=q?shown.length+(all.length>60?'+':'')+' '+a[31]+' · '+(all.length>60?a[32]:''):a[6];$('#gSearchResults').innerHTML=shown.map(x=>'<button class="g-result" data-go="'+attr(x.to)+'" onclick="gGo(this.dataset.go)"><span class="g-result-icon" aria-hidden="true">'+icon(x.kind==='verse'?'flower':'book')+'</span><span><strong>'+attr(x.title)+'</strong><small>'+attr(x.meta)+'</small>'+(x.body?'<p>'+attr(x.body.slice(0,180))+(x.body.length>180?'…':'')+'</p>':'')+'</span><span aria-hidden="true">›</span></button>').join('')||'<p class="g-empty">'+a[20]+'</p>'}
-function gPassageList(ids,removable){const a=G();const rows=[...new Set(ids.map(canonicalRamayanaRoute))].map(id=>mbRecord(id)||gRecord(id)).filter(Boolean);return rows.length?'<div class="g-saved-list">'+rows.map(x=>mbRecord(x.id)?mbSavedRow(x,removable):(({r,b,c,id})=>'<article class="g-saved-row"><button class="g-result" data-go="'+attr(id)+'" onclick="gGo(this.dataset.go)"><span><strong>'+attr(chapterTitle(c,b))+'</strong><small>'+gKanda(b)+' · '+attr(id)+'</small><p>'+attr((r[lang]||r.en||r.sa).slice(0,140))+'</p></span><span aria-hidden="true">›</span></button>'+(removable?'<button class="g-saved-remove" data-id="'+attr(id)+'" aria-label="'+attr(a[26]+' · '+id)+'" aria-pressed="true" onclick="gToggleVerse(this.dataset.id)">'+icon('mark')+'</button>':'')+'</article>')(x)).join('')+'</div>':'<p class="g-empty">'+a[24]+'</p>'}
+function gPassageList(ids,removable){const a=G();const rows=[...new Set(ids.map(canonicalRamayanaRoute))].map(id=>bpRecord(id)||mbRecord(id)||gRecord(id)).filter(Boolean);return rows.length?'<div class="g-saved-list">'+rows.map(x=>bpRecord(x.id)?bpSavedRow(x,removable):mbRecord(x.id)?mbSavedRow(x,removable):(({r,b,c,id})=>'<article class="g-saved-row"><button class="g-result" data-go="'+attr(id)+'" onclick="gGo(this.dataset.go)"><span><strong>'+attr(chapterTitle(c,b))+'</strong><small>'+gKanda(b)+' · '+attr(id)+'</small><p>'+attr((r[lang]||r.en||r.sa).slice(0,140))+'</p></span><span aria-hidden="true">›</span></button>'+(removable?'<button class="g-saved-remove" data-id="'+attr(id)+'" aria-label="'+attr(a[26]+' · '+id)+'" aria-pressed="true" onclick="gToggleVerse(this.dataset.id)">'+icon('mark')+'</button>':'')+'</article>')(x)).join('')+'</div>':'<p class="g-empty">'+a[24]+'</p>'}
 function gMyReading(){const a=G(),history=gArray('history-v2'),last=gLast();if(last&&!history.includes(last.id))history.unshift(last.id);$('main').innerHTML='<div class="g-section-title g-page-heading"><h1>'+a[2]+'</h1><p>'+a[33]+'</p></div>'+gResume()+'<div class="g-section-title"><h2>'+a[21]+'</h2></div><div class="g-book-grid">'+([0,1,2].filter(saved).map(gCard).join('')||'<p class="g-empty">'+a[24]+'</p>')+'</div><div class="g-section-title"><h2>'+a[22]+'</h2></div>'+gPassageList(gArray('verse-saves-v2'),true)+'<div class="g-section-title"><h2>'+a[23]+'</h2></div>'+gPassageList(history.slice(0,12),false)}
 function gReaderEnhance(){const a=G(),rec=gRecord(location.hash.slice(1)),i=rec?0:Math.floor(n/3),title=rec?gKanda(rec.b):books[lang][n+1][0];if(rec){gRemember(rec.id);save('last-reader-v3','ramayana')}const prefix='<div class="g-reader-crumb g-breadcrumb"><button onclick="gGo(\'library\')">'+a[0]+'</button><span aria-hidden="true">›</span><button onclick="gGo(\'book-'+i+(rec?'-'+rec.b:'')+'\')">'+attr(L[4+i])+'</button><span aria-hidden="true">›</span><span>'+attr(title)+'</span></div>';const article=$('main').innerHTML;$('main').innerHTML=prefix+article;
  const row=$('.reader>.row');const back=row?.querySelector?.('button');if(back){back.onclick=()=>gGo('book-'+i+(rec?'-'+rec.b:''));back.textContent='← '+(rec?a[28]:a[29]);}if(row&&rec){row.querySelector?.('.tools button')?.remove?.();}if(row&&rec)row.insertAdjacentHTML?.('beforeend','<button class="g-verse-save" aria-pressed="'+gSavedVerse(rec.id)+'" data-id="'+rec.id+'" onclick="gToggleVerse(this.dataset.id)">'+icon('mark')+' '+a[gSavedVerse(rec.id)?26:25]+'</button>');
@@ -139,6 +139,8 @@ function gRender(){
  const active=mine?2:hash==='search'?1:0;
  $('header').innerHTML='<div class="bar g-bar"><button class="brand" onclick="gGo(\'library\')" aria-label="Grantha · '+attr(a[0])+'">'+icon('logo')+'Grantha</button><nav aria-label="'+attr(a[0])+'"><span aria-hidden="true" class="g-nav-indicator" data-slide="'+(gNavPrevious!==null&&gNavPrevious!==active)+'" style="--active-tab:'+active+';--from-tab:'+(gNavPrevious??active)+'"></span>'+[['library','book',0],['search','search',1],['saved','mark',2]].map(([r,k,i])=>'<button class="'+(active===i?'active':'')+'" '+(active===i?'aria-current="page"':'')+' onclick="gGo(\''+r+'\')">'+(k==='search'?'<span class="g-search-icon" aria-hidden="true">⌕</span>':icon(k))+a[i]+'</button>').join('')+'</nav><div class="bar-actions"><button class="g-quick-trigger" aria-label="'+attr(a[14])+'" title="'+attr(a[14])+' (Ctrl/⌘ K)" onclick="gQuickOpen()">⌕</button><label class="lang">'+icon('globe')+L[0]+' ﹀<select aria-label="'+attr(a[30])+'" onchange="switchLanguage(this.value)">'+Object.keys(books).map(k=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+attr(books[k][0][0])+'</option>').join('')+'<option value="more">🌐 More languages ↗</option></select></label><button class="theme-switch" onclick="toggleTheme()" title="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-label="'+attr(nightMode()?designWords().themeLight:designWords().themeDark)+'" aria-pressed="'+nightMode()+'">'+(nightMode()?'☀':'☾')+'</button></div></div>';
  gNavPrevious=active;
+ if(hash.startsWith('bp.')){bpRender(hash);return}
+ if(hash==='book-2'||/^bp-index\.\d+$/.test(hash)){bpBookPage(hash==='book-2'?1:Number(hash.split('.')[1]));return}
  if(hash.startsWith('mb.')){mbRender(hash);return}
  if(hash==='book-1'||/^mb-index\.\d+$/.test(hash)){ $('main').className='g-library';mbBookPage(hash==='book-1'?1:Number(hash.split('.')[1]));return }
  $('main').className=verse||n!=null?'reader-view g-reader-view':'g-library';
@@ -157,7 +159,7 @@ const gQuickCloseLabels={te:'మూసివేయండి',en:'Close',hi:'ब�
 function gQuickMatches(value){
  const a=G(),q=gNorm(value);
  if(!q){
-  const recentMB=mbRecent(),recent=gLast(),rows=recentMB?[{kind:'verse',title:a[5],meta:mbParva(recentMB.p)+' · '+recentMB.id,to:recentMB.id}]:recent?[{kind:'verse',title:a[5],meta:gKanda(recent.b)+' · '+recent.id,to:recent.id}]:[];
+  const recentBP=bpRecent(),recentMB=mbRecent(),recent=gLast(),rows=recentBP?[{kind:'verse',title:a[5],meta:bpT().book+' · '+recentBP.id,to:recentBP.id}]:recentMB?[{kind:'verse',title:a[5],meta:mbParva(recentMB.p)+' · '+recentMB.id,to:recentMB.id}]:recent?[{kind:'verse',title:a[5],meta:gKanda(recent.b)+' · '+recent.id,to:recent.id}]:[];
   return rows.concat(gSearchData('','book'),[{kind:'navigation',title:a[2],meta:'',to:'saved'}]);
  }
  return gSearchData(q,'all').slice(0,9);
