@@ -9,7 +9,11 @@ const bpT=()=>({
 function bpWitnessLabel(r){
  const v=r.rawMarker===null?null:r.rawMarker??r.printedWitnessMarker;
  if(v&&/^[०-९0-9]+$/.test(String(v))){
-  const dup=(r.id==='bp.4.6.2'||r.id==='bp.4.6.26'||r.id==='bp.4.14.13'||r.id==='bp.4.14.14');
+  const key=r.id.split('.').slice(1,3).join('.');
+  const chapter=bpChapters.get(key);
+  const markerDigits=String(v).replace(/[०-९]/g,x=>String('०१२३४५६७८९'.indexOf(x)));
+  const newAnomaly=key.startsWith('4.')&&Number(key.split('.')[1])>=21&&(Number(markerDigits)!==Number(r.printedPosition)||chapter?.rows.filter(row=>row.rawMarker===v).length>1);
+  const dup=(r.id==='bp.4.6.2'||r.id==='bp.4.6.26'||r.id==='bp.4.14.13'||r.id==='bp.4.14.14'||newAnomaly);
   const position={te:'క్రమస్థానం ',hi:'क्रम ',en:'position '}[lang]||'position ';
   return String(v)+(dup?' · '+position+r.printedPosition:'');
  }
@@ -56,9 +60,10 @@ function bpRender(id){
  if(!x){main.innerHTML='<p class="g-empty">'+attr(t.notReady)+'</p><button onclick="gGo(\'book-2\')">'+attr(t.book)+'</button>';return}
  const {r,m,s,c,index}=x,art=r.art,cap=lang==='te'?art.teCaption:art.enCaption,ch=bpChapters.get(s+'.'+c),available=['te','en','hi'].includes(lang)&&r[lang],selected=available?lang:'en';
  const original=[...(r.lines||[]).map(z=>({...z,role:'verse'})),...(r.speakerCues||[]).map(z=>({...z,role:'speaker'})),...(r.metreLabels||[]).map(z=>({...z,role:'metre'}))].sort((a,b)=>a.line-b.line);
- const hasEditorialRefs=id==='bp.3.12.45'||id==='bp.3.12.47'||id==='bp.4.13.18';
+ const suffixEditorial=id==='bp.4.26.1'||id==='bp.4.26.15';
+ const hasEditorialRefs=id==='bp.3.12.45'||id==='bp.3.12.47'||id==='bp.4.13.18'||suffixEditorial;
  const labelEditorial={te:'వికిసోర్స్ సంపాదక గమనికలు · మూల శ్లోకంలో భాగం కాదు',hi:'विकिस्रोत संपादकीय टिप्पणियाँ · मूल श्लोक का भाग नहीं',en:'Wikisource editorial notes · not part of the primary verse'}[lang]||'Wikisource editorial notes · not part of the primary verse';
- const cleanSourceLine=z=>hasEditorialRefs?z.text.replace(/\^\{【\d+†\[([०-९]+)\]】\}/g,id==='bp.4.13.18'?'':'[$1]'):z.text;
+ const cleanSourceLine=z=>suffixEditorial?z.text.replace(/(॥\s*[०-९]+\s*॥)\s+(?:तुलनीय\s*-\s*)?【[^】]+】\s*$/,'$1'):hasEditorialRefs?z.text.replace(/\^\{【\d+†\[([०-९]+)\]】\}/g,id==='bp.4.13.18'?'':'[$1]'):z.text;
  const isEditorialHeading=z=>hasEditorialRefs&&z.text==='सप्तचक्राणि.';
  const sa=original.length?original.map(z=>'<span class="'+(z.role==='speaker'?'mb-speaker':(z.role==='metre'||isEditorialHeading(z))?'bp-metre':'')+'" lang="sa">'+attr(cleanSourceLine(z))+'</span>').join('\n'):attr(r.sa);
  const rawEditorial=hasEditorialRefs?'<details class="mb-source"><summary>'+attr(labelEditorial)+'</summary><p>'+attr('Exact raw source lines (including retrieval reference tokens):')+'</p><blockquote class="mb-sa" lang="sa">'+original.map(z=>attr(z.text)).join('\n')+'</blockquote><p><a href="'+attr(m.sourceURL)+'" target="_blank" rel="noopener">Pinned Wikisource editorial notes</a></p></details>':'';
