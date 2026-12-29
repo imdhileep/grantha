@@ -64,12 +64,13 @@ function bpRender(id){
  const suffixEditorial=id==='bp.4.26.1'||id==='bp.4.26.15';
  const starEditorial=s===6&&c===9&&Number(r.printedPosition)>=33&&Number(r.printedPosition)<=43;
  const bareMarkerStar=id==='bp.9.4.15';
- const witnessFootnote=id==='bp.6.18.16'||id==='bp.9.7.17';
+ const witnessFootnote=id==='bp.6.18.16'||id==='bp.9.7.17'||id==='bp.9.14.34'||id==='bp.10.1.50';
+ const explicitVariantEditorial=id==='bp.9.24.20';
  const horseNameLink=id==='bp.8.8.3';
  const mataliEditorial=id==='bp.8.11.16';
- const hasEditorialRefs=horseNameLink||mataliEditorial||witnessFootnote||starEditorial||bareMarkerStar||id==='bp.3.12.45'||id==='bp.3.12.47'||id==='bp.4.13.18'||suffixEditorial||bareSuffixEditorial;
+ const hasEditorialRefs=explicitVariantEditorial||horseNameLink||mataliEditorial||witnessFootnote||starEditorial||bareMarkerStar||id==='bp.3.12.45'||id==='bp.3.12.47'||id==='bp.4.13.18'||suffixEditorial||bareSuffixEditorial;
  const labelEditorial={te:'వికిసోర్స్ సంపాదక గమనికలు · మూల శ్లోకంలో భాగం కాదు',hi:'विकिस्रोत संपादकीय टिप्पणियाँ · मूल श्लोक का भाग नहीं',en:'Wikisource editorial notes · not part of the primary verse'}[lang]||'Wikisource editorial notes · not part of the primary verse';
- const cleanSourceLine=z=>horseNameLink?z.text.replace(/【\d+†([^†】]+)(?:†[^】]+)?】/g,'$1'):mataliEditorial?z.text.replace(/\s+【\d+†मातलि उपरि टिप्पणी†[^】]+】(?=।\s*$)/,''):witnessFootnote?z.text.replace(/\^\{【\d+†\[[०-९]+\]】\}/g,''):starEditorial?z.text.replace(/_\*\s*$/,''):bareMarkerStar?z.text.replace(/\*\s*$/,''):bareSuffixEditorial?z.text.replace(/([०-९]+)\s+तुलनीय\s*-\s*【[^】]+】\s*$/,'$1'):suffixEditorial?z.text.replace(/(॥\s*[०-९]+\s*॥)\s+(?:तुलनीय\s*-\s*)?【[^】]+】\s*$/,'$1'):hasEditorialRefs?z.text.replace(/\^\{【\d+†\[([०-९]+)\]】\}/g,id==='bp.4.13.18'?'':'[$1]'):z.text;
+ const cleanSourceLine=z=>explicitVariantEditorial?z.text.replace(/\s*\(अरिद्योतः पाठभेदः\)/,''):horseNameLink?z.text.replace(/【\d+†([^†】]+)(?:†[^】]+)?】/g,'$1'):mataliEditorial?z.text.replace(/\s+【\d+†मातलि उपरि टिप्पणी†[^】]+】(?=।\s*$)/,''):witnessFootnote?z.text.replace(/\^\{【\d+†\[[०-९]+\]】\}/g,''):starEditorial?z.text.replace(/_\*\s*$/,''):bareMarkerStar?z.text.replace(/\*\s*$/,''):bareSuffixEditorial?z.text.replace(/([०-९]+)\s+तुलनीय\s*-\s*【[^】]+】\s*$/,'$1'):suffixEditorial?z.text.replace(/(॥\s*[०-९]+\s*॥)\s+(?:तुलनीय\s*-\s*)?【[^】]+】\s*$/,'$1'):hasEditorialRefs?z.text.replace(/\^\{【\d+†\[([०-९]+)\]】\}/g,id==='bp.4.13.18'?'':'[$1]'):z.text;
  const isEditorialHeading=z=>hasEditorialRefs&&(z.text==='सप्तचक्राणि.'||z.kind==='editorial-section-heading');
  const sa=original.length?original.map(z=>'<span class="'+(z.role==='speaker'?'mb-speaker':(z.role==='metre'||isEditorialHeading(z))?'bp-metre':'')+'" lang="sa">'+attr(cleanSourceLine(z))+'</span>').join(r.sourceSpan?'':'\n'):attr(r.sa);
  const rawEditorial=hasEditorialRefs?'<details class="mb-source"><summary>'+attr(labelEditorial)+'</summary><p>'+attr('Exact raw source lines (including retrieval reference tokens):')+'</p><blockquote class="mb-sa" lang="sa">'+original.map(z=>attr(z.text)).join('\n')+'</blockquote><p><a href="'+attr(m.sourceURL)+'" target="_blank" rel="noopener">Pinned Wikisource editorial notes</a></p></details>':'';
